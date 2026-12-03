@@ -1,0 +1,170 @@
+[load data] 10.4 s, peak memory 3.94 GB
+train 3,907,685 rows, validation 664,949 rows, 83 features, 13 classes
+[impute and scale] 32.5 s, peak memory 9.72 GB
+Training logistic_regression
+[logistic_regression: train] 154.1 s, peak memory 9.84 GB
+{'iterations': 418, 'max_iter': 1000, 'converged': True}
+[logistic_regression: predict validation] 0.1 s, peak memory 9.84 GB
+[logistic_regression: metrics and save] 0.5 s, peak memory 9.84 GB
+Training random_forest_balanced
+[random_forest_balanced: train] 69.0 s, peak memory 9.84 GB
+[random_forest_balanced: predict validation] 0.4 s, peak memory 9.84 GB
+[random_forest_balanced: metrics and save] 0.3 s, peak memory 9.84 GB
+Training random_forest_unweighted
+[random_forest_unweighted: train] 161.7 s, peak memory 9.84 GB
+[random_forest_unweighted: predict validation] 0.4 s, peak memory 9.84 GB
+[random_forest_unweighted: metrics and save] 0.3 s, peak memory 9.84 GB
+Leakage checks: BENIGN (near-perfect in random_forest_balanced, random_forest_unweighted)
+Leakage checks: Botnet Ares (near-perfect in random_forest_balanced, random_forest_unweighted)
+Leakage checks: DDoS-HOIC (near-perfect in logistic_regression, random_forest_balanced, random_forest_unweighted)
+Leakage checks: DDoS-LOIC-HTTP (near-perfect in logistic_regression, random_forest_balanced, random_forest_unweighted)
+Leakage checks: DDoS-LOIC-UDP (near-perfect in logistic_regression, random_forest_unweighted)
+Leakage checks: DoS GoldenEye (near-perfect in random_forest_balanced, random_forest_unweighted)
+Leakage checks: DoS Hulk (near-perfect in logistic_regression, random_forest_balanced, random_forest_unweighted)
+Leakage checks: DoS Slowloris (near-perfect in random_forest_balanced, random_forest_unweighted)
+Leakage checks: SSH-BruteForce (near-perfect in random_forest_balanced, random_forest_unweighted)
+Leakage checks: Web Attack (near-perfect in random_forest_balanced, random_forest_unweighted)
+[leakage checks] 28.4 s, peak memory 9.84 GB
+[distributions and reports] 8.3 s, peak memory 9.84 GB
+
+=== logistic_regression: validation ===
+class                                          precision  recall      f1     rows
+BENIGN                                            1.0000  0.9145  0.9553  308,869
+Botnet Ares                                       0.9357  0.9969  0.9653   20,424
+DDoS-HOIC                                         1.0000  0.9999  1.0000  143,128
+DDoS-LOIC-HTTP                                    0.9985  1.0000  0.9992   38,775
+DDoS-LOIC-UDP                                     1.0000  1.0000  1.0000      259
+DoS GoldenEye                                     0.9650  1.0000  0.9822    2,346
+DoS Hulk                                          0.9967  1.0000  0.9983  132,699
+DoS Slowloris                                     0.9002  0.9945  0.9450    1,088
+Infiltration - Communication Victim Attacker      0.0270  0.9677  0.0526       31
+Infiltration - Dropbox Download                   0.0000  1.0000  0.0000        7
+Infiltration - NMAP Portscan                      0.0212  0.9833  0.0416    4,193
+SSH-BruteForce                                    0.9452  1.0000  0.9718   13,096
+Web Attack                                        0.0039  1.0000  0.0078       34
+macro-F1 0.6861
+binary: precision 0.4025  recall 0.9996  f1 0.5739  FPR 0.08554  PR-AUC 0.9714
+combined Infiltration recall 0.9832 (4,231 rows)
+portscan, matches_train_without_dst_port: as portscan 1.0000, as any attack 1.0000 (3,591 rows)
+portscan, no_match_without_dst_port: as portscan 0.8837, as any attack 0.8837 (602 rows)
+recall at weighted FPR <= 0.1%: 0.8979 (threshold 0.999959, achieved FPR 0.00100)
+recall at weighted FPR <= 1.0%: 0.9990 (threshold 0.971525, achieved FPR 0.01000)
+Thresholds were chosen on this same validation set. These recall values are not final estimates.
+
+=== random_forest_balanced: validation ===
+class                                          precision  recall      f1     rows
+BENIGN                                            0.9997  1.0000  0.9998  308,869
+Botnet Ares                                       1.0000  1.0000  1.0000   20,424
+DDoS-HOIC                                         1.0000  0.9882  0.9941  143,128
+DDoS-LOIC-HTTP                                    1.0000  1.0000  1.0000   38,775
+DDoS-LOIC-UDP                                     0.9283  1.0000  0.9628      259
+DoS GoldenEye                                     1.0000  1.0000  1.0000    2,346
+DoS Hulk                                          1.0000  1.0000  1.0000  132,699
+DoS Slowloris                                     1.0000  1.0000  1.0000    1,088
+Infiltration - Communication Victim Attacker      1.0000  0.8710  0.9310       31
+Infiltration - Dropbox Download                   1.0000  0.7143  0.8333        7
+Infiltration - NMAP Portscan                      0.9501  1.0000  0.9744    4,193
+SSH-BruteForce                                    1.0000  1.0000  1.0000   13,096
+Web Attack                                        1.0000  1.0000  1.0000       34
+macro-F1 0.9766
+binary: precision 0.9993  recall 0.9952  f1 0.9973  FPR 0.00004  PR-AUC 0.9999
+combined Infiltration recall 0.9986 (4,231 rows)
+portscan, matches_train_without_dst_port: as portscan 1.0000, as any attack 1.0000 (3,591 rows)
+portscan, no_match_without_dst_port: as portscan 1.0000, as any attack 1.0000 (602 rows)
+recall at weighted FPR <= 0.1%: 1.0000 (threshold 0.09, achieved FPR 0.00099)
+recall at weighted FPR <= 1.0%: 1.0000 (threshold 0.02, achieved FPR 0.00794)
+Thresholds were chosen on this same validation set. These recall values are not final estimates.
+
+=== random_forest_unweighted: validation ===
+class                                          precision  recall      f1     rows
+BENIGN                                            0.9997  1.0000  0.9999  308,869
+Botnet Ares                                       1.0000  1.0000  1.0000   20,424
+DDoS-HOIC                                         1.0000  0.9882  0.9941  143,128
+DDoS-LOIC-HTTP                                    1.0000  1.0000  1.0000   38,775
+DDoS-LOIC-UDP                                     1.0000  1.0000  1.0000      259
+DoS GoldenEye                                     1.0000  1.0000  1.0000    2,346
+DoS Hulk                                          1.0000  1.0000  1.0000  132,699
+DoS Slowloris                                     1.0000  0.9991  0.9995    1,088
+Infiltration - Communication Victim Attacker      1.0000  0.8710  0.9310       31
+Infiltration - Dropbox Download                   1.0000  0.7143  0.8333        7
+Infiltration - NMAP Portscan                      0.9677  0.9998  0.9835    4,193
+SSH-BruteForce                                    1.0000  1.0000  1.0000   13,096
+Web Attack                                        1.0000  1.0000  1.0000       34
+macro-F1 0.9801
+binary: precision 0.9996  recall 0.9952  f1 0.9974  FPR 0.00002  PR-AUC 0.9999
+combined Infiltration recall 0.9983 (4,231 rows)
+portscan, matches_train_without_dst_port: as portscan 1.0000, as any attack 1.0000 (3,591 rows)
+portscan, no_match_without_dst_port: as portscan 0.9983, as any attack 0.9983 (602 rows)
+recall at weighted FPR <= 0.1%: 1.0000 (threshold 0.06, achieved FPR 0.00077)
+recall at weighted FPR <= 1.0%: 1.0000 (threshold 0.01, achieved FPR 0.00693)
+Thresholds were chosen on this same validation set. These recall values are not final estimates.
+
+# Random Forest: balanced vs unweighted (validation)
+
+Declared before the full results. Precision and FPR are weighted.
+
+| Class | Rows | Predicted bal / unw | Correct bal / unw | Precision bal / unw | Recall bal / unw | F1 bal / unw |
+|---|---:|---:|---:|---:|---:|---:|
+| BENIGN | 308,869 | 310,556 / 310,561 | 308,857 / 308,862 | 0.9997 / 0.9997 | 1.0000 / 1.0000 | 0.9998 / 0.9999 |
+| Botnet Ares | 20,424 | 20,424 / 20,424 | 20,424 / 20,424 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DDoS-HOIC | 143,128 | 141,435 / 141,437 | 141,435 / 141,437 | 1.0000 / 1.0000 | 0.9882 / 0.9882 | 0.9941 / 0.9941 |
+| DDoS-LOIC-HTTP | 38,775 | 38,775 / 38,775 | 38,775 / 38,775 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DDoS-LOIC-UDP | 259 | 260 / 259 | 259 / 259 | 0.9283 / 1.0000 | 1.0000 / 1.0000 | 0.9628 / 1.0000 |
+| DoS GoldenEye | 2,346 | 2,346 / 2,346 | 2,346 / 2,346 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DoS Hulk | 132,699 | 132,699 / 132,699 | 132,699 / 132,699 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DoS Slowloris | 1,088 | 1,088 / 1,087 | 1,088 / 1,087 | 1.0000 / 1.0000 | 1.0000 / 0.9991 | 1.0000 / 0.9995 |
+| Infiltration - Communication Victim Attacker | 31 | 27 / 27 | 27 / 27 | 1.0000 / 1.0000 | 0.8710 / 0.8710 | 0.9310 / 0.9310 |
+| Infiltration - Dropbox Download | 7 | 5 / 5 | 5 / 5 | 1.0000 / 1.0000 | 0.7143 / 0.7143 | 0.8333 / 0.8333 |
+| Infiltration - NMAP Portscan | 4,193 | 4,204 / 4,199 | 4,193 / 4,192 | 0.9501 / 0.9677 | 1.0000 / 0.9998 | 0.9744 / 0.9835 |
+| SSH-BruteForce | 13,096 | 13,096 / 13,096 | 13,096 / 13,096 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| Web Attack | 34 | 34 / 34 | 34 / 34 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+
+| Measure | Balanced | Unweighted |
+|---|---:|---:|
+| Macro-F1 | 0.9766 | 0.9801 |
+| Benign false-positive rate (argmax) | 0.000039 | 0.000023 |
+| Benign false-positive rows (argmax) | 12 | 7 |
+| Missed attack rows (argmax) | 1,699 | 1,699 |
+| Binary recall (argmax) | 0.995229 | 0.995229 |
+| Binary precision (argmax) | 0.999323 | 0.999605 |
+| Binary PR-AUC | 0.999870 | 0.999877 |
+| Recall at FPR <= 0.1% | 0.999997 | 0.999997 |
+| Achieved FPR at FPR <= 0.1% | 0.000991 | 0.000767 |
+| Threshold at FPR <= 0.1% | 0.090000 | 0.060000 |
+| Recall at FPR <= 1.0% | 0.999997 | 0.999997 |
+| Achieved FPR at FPR <= 1.0% | 0.007942 | 0.006929 |
+| Threshold at FPR <= 1.0% | 0.020000 | 0.010000 |
+
+## Recall by class at fixed false-positive rate
+
+| Class | Rows | 0.1% bal / unw | 1% bal / unw |
+|---|---:|---:|---:|
+| Botnet Ares | 20,424 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DDoS-HOIC | 143,128 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DDoS-LOIC-HTTP | 38,775 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DDoS-LOIC-UDP | 259 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DoS GoldenEye | 2,346 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DoS Hulk | 132,699 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| DoS Slowloris | 1,088 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| Infiltration - Communication Victim Attacker | 31 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| Infiltration - Dropbox Download | 7 | 0.8571 / 0.8571 | 0.8571 / 0.8571 |
+| Infiltration - NMAP Portscan | 4,193 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| SSH-BruteForce | 13,096 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| Web Attack | 34 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+
+Thresholds were chosen on this same validation set. These recall values are not final estimates.
+
+
+Near-perfect classes (see leakage_checks.json before trusting them):
+  BENIGN: random_forest_balanced, random_forest_unweighted; best single feature Total Length of Bwd Packet f1 0.997
+  Botnet Ares: random_forest_balanced, random_forest_unweighted; best single feature Packet Length Mean f1 0.991
+  DDoS-HOIC: logistic_regression, random_forest_balanced, random_forest_unweighted; best single feature FWD Init Win Bytes f1 0.840
+  DDoS-LOIC-HTTP: logistic_regression, random_forest_balanced, random_forest_unweighted; best single feature Fwd Packet Length Std f1 1.000
+  DDoS-LOIC-UDP: logistic_regression, random_forest_unweighted; best single feature Fwd Packet/Bulk Avg f1 1.000
+  DoS GoldenEye: random_forest_balanced, random_forest_unweighted; best single feature Total Length of Bwd Packet f1 0.907
+  DoS Hulk: logistic_regression, random_forest_balanced, random_forest_unweighted; best single feature FWD Init Win Bytes f1 0.932
+  DoS Slowloris: random_forest_balanced, random_forest_unweighted; best single feature Total Length of Fwd Packet f1 0.891
+  SSH-BruteForce: random_forest_balanced, random_forest_unweighted; best single feature Total Length of Bwd Packet f1 0.999
+  Web Attack: random_forest_balanced, random_forest_unweighted; best single feature Bwd PSH Flags f1 0.970
+
+Peak memory 9.84 GB. Outputs in results/primary/

@@ -1,0 +1,1312 @@
+{
+  "threshold_f1": 0.99,
+  "classes": {
+    "BENIGN": {
+      "near_perfect_in": [
+        "random_forest"
+      ],
+      "validation_rows": 24710,
+      "share_matching_a_train_row_without_dst_port": 0.00012140833670578713,
+      "best_single_features": [
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 0.9956888011294933,
+          "recall": 0.9986240388506678,
+          "f1": 0.997154259942693
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "precision_weighted": 0.9956951344560305,
+          "recall": 0.998097936058276,
+          "f1": 0.9968950873998944
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 0.9957097849136561,
+          "recall": 0.9978955888304331,
+          "f1": 0.9968014886061227
+        },
+        {
+          "feature": "Bwd Init Win Bytes",
+          "precision_weighted": 0.999097099093709,
+          "recall": 0.9923108053419668,
+          "f1": 0.9956923890963945
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "precision_weighted": 0.9896815921406349,
+          "recall": 1.0,
+          "f1": 0.9948140406484518
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "precision_weighted": 0.9896741478730533,
+          "recall": 0.9992715499797653,
+          "f1": 0.9944496934105755
+        },
+        {
+          "feature": "Bwd Segment Size Avg",
+          "precision_weighted": 0.9896741478730533,
+          "recall": 0.9992715499797653,
+          "f1": 0.9944496934105755
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "precision_weighted": 0.9902237250090291,
+          "recall": 0.9899635774989882,
+          "f1": 0.9900936341655427
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 0.9925521350546177,
+        "top": [
+          {
+            "feature": "FWD Init Win Bytes",
+            "f1_drop": 0.10489671764786812
+          },
+          {
+            "feature": "FIN Flag Count",
+            "f1_drop": 0.005635324390584118
+          },
+          {
+            "feature": "ECE Flag Count",
+            "f1_drop": 0.003927011414657233
+          },
+          {
+            "feature": "Bwd Packet Length Std",
+            "f1_drop": 0.0029481746585781066
+          },
+          {
+            "feature": "Total Length of Bwd Packet",
+            "f1_drop": 0.0027031625366676915
+          },
+          {
+            "feature": "CWR Flag Count",
+            "f1_drop": 0.002458029061551792
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "f1_drop": 0.0017218996147168042
+          },
+          {
+            "feature": "Fwd Header Length",
+            "f1_drop": 0.0017218996147168042
+          },
+          {
+            "feature": "Dst Port",
+            "f1_drop": 0.0012305382284336641
+          },
+          {
+            "feature": "Packet Length Max",
+            "f1_drop": 0.0009846747371573539
+          }
+        ]
+      }
+    },
+    "Botnet Ares": {
+      "near_perfect_in": [
+        "random_forest"
+      ],
+      "validation_rows": 1634,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 0.9932680538555692,
+          "f1": 0.9966226588885477
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "precision_weighted": 1.0,
+          "recall": 0.9914320685434517,
+          "f1": 0.9956976029502151
+        },
+        {
+          "feature": "Dst Port",
+          "precision_weighted": 0.9873122102802875,
+          "recall": 1.0,
+          "f1": 0.9936156031980887
+        },
+        {
+          "feature": "Packet Length Mean",
+          "precision_weighted": 1.0,
+          "recall": 0.98531211750306,
+          "f1": 0.9926017262638718
+        },
+        {
+          "feature": "Average Packet Size",
+          "precision_weighted": 1.0,
+          "recall": 0.98531211750306,
+          "f1": 0.9926017262638718
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "precision_weighted": 0.9530790450639899,
+          "recall": 0.9944920440636474,
+          "f1": 0.9733452431813121
+        },
+        {
+          "feature": "Bwd Segment Size Avg",
+          "precision_weighted": 0.9530790450639899,
+          "recall": 0.9944920440636474,
+          "f1": 0.9733452431813121
+        },
+        {
+          "feature": "Packet Length Std",
+          "precision_weighted": 0.9102628989394993,
+          "recall": 0.9932680538555692,
+          "f1": 0.9499557197102253
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Flow IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      }
+    },
+    "DDoS-HOIC": {
+      "near_perfect_in": [
+        "logistic_regression",
+        "random_forest"
+      ],
+      "validation_rows": 11451,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "FWD Init Win Bytes",
+          "precision_weighted": 0.741064310720193,
+          "recall": 1.0,
+          "f1": 0.851277355072141
+        },
+        {
+          "feature": "Packet Length Std",
+          "precision_weighted": 0.5069959064955567,
+          "recall": 0.7649113614531482,
+          "f1": 0.6098037787206501
+        },
+        {
+          "feature": "Packet Length Variance",
+          "precision_weighted": 0.5069959064955567,
+          "recall": 0.7649113614531482,
+          "f1": 0.6098037787206501
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "precision_weighted": 0.4753115106401375,
+          "recall": 0.7736442232119466,
+          "f1": 0.5888471375982905
+        },
+        {
+          "feature": "Packet Length Mean",
+          "precision_weighted": 0.46289053792167084,
+          "recall": 0.7649986900707362,
+          "f1": 0.576779479913161
+        },
+        {
+          "feature": "Average Packet Size",
+          "precision_weighted": 0.46289053792167084,
+          "recall": 0.7649986900707362,
+          "f1": 0.576779479913161
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "precision_weighted": 0.41275010571878357,
+          "recall": 0.7691031350973714,
+          "f1": 0.5372027411810752
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "precision_weighted": 0.37811248191683905,
+          "recall": 0.8709283032049603,
+          "f1": 0.527298813968411
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 0.9949748743718593,
+        "top": [
+          {
+            "feature": "FWD Init Win Bytes",
+            "f1_drop": 0.162078986357861
+          },
+          {
+            "feature": "FIN Flag Count",
+            "f1_drop": 0.00507588447286933
+          },
+          {
+            "feature": "CWR Flag Count",
+            "f1_drop": 0.004565989970041984
+          },
+          {
+            "feature": "Total Length of Bwd Packet",
+            "f1_drop": 0.004311235714276607
+          },
+          {
+            "feature": "Bwd Packet Length Std",
+            "f1_drop": 0.004056609992444504
+          },
+          {
+            "feature": "ECE Flag Count",
+            "f1_drop": 0.003293503058524272
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "f1_drop": 0.00278540599191468
+          },
+          {
+            "feature": "Fwd Header Length",
+            "f1_drop": 0.0022778207329773315
+          },
+          {
+            "feature": "Packet Length Std",
+            "f1_drop": 0.0012641825479599023
+          },
+          {
+            "feature": "Dst Port",
+            "f1_drop": 0.0007581280806849833
+          }
+        ]
+      },
+      "logistic_regression_coefficients": [
+        {
+          "feature": "FWD Init Win Bytes",
+          "standardized_coefficient": 6.268473148345947
+        },
+        {
+          "feature": "CWR Flag Count",
+          "standardized_coefficient": 1.5316051244735718
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "standardized_coefficient": 1.0525856018066406
+        },
+        {
+          "feature": "SYN Flag Count",
+          "standardized_coefficient": 1.0164481401443481
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "standardized_coefficient": 0.9873417615890503
+        },
+        {
+          "feature": "FIN Flag Count",
+          "standardized_coefficient": 0.9660387635231018
+        },
+        {
+          "feature": "RST Flag Count",
+          "standardized_coefficient": -0.7884055376052856
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "standardized_coefficient": -0.7586061358451843
+        },
+        {
+          "feature": "Fwd RST Flags",
+          "standardized_coefficient": -0.7404124140739441
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "standardized_coefficient": -0.6399006247520447
+        }
+      ]
+    },
+    "DDoS-LOIC-HTTP": {
+      "near_perfect_in": [
+        "logistic_regression",
+        "random_forest"
+      ],
+      "validation_rows": 3102,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Total Length of Fwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 0.9996776273372018,
+          "f1": 0.999838787683379
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "precision_weighted": 1.0,
+          "recall": 0.9996776273372018,
+          "f1": 0.999838787683379
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "precision_weighted": 1.0,
+          "recall": 0.9990328820116054,
+          "f1": 0.9995162070633768
+        },
+        {
+          "feature": "Packet Length Std",
+          "precision_weighted": 1.0,
+          "recall": 0.9987105093488072,
+          "f1": 0.9993548387096775
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Flow IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      },
+      "logistic_regression_coefficients": [
+        {
+          "feature": "Bwd Packet Length Std",
+          "standardized_coefficient": 3.4172937870025635
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "standardized_coefficient": -3.2303993701934814
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "standardized_coefficient": -2.817793369293213
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "standardized_coefficient": -2.725999593734741
+        },
+        {
+          "feature": "PSH Flag Count",
+          "standardized_coefficient": -2.6094653606414795
+        },
+        {
+          "feature": "Bwd Init Win Bytes",
+          "standardized_coefficient": -2.175330638885498
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "standardized_coefficient": -1.9121547937393188
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "standardized_coefficient": -1.8622902631759644
+        },
+        {
+          "feature": "Packet Length Mean",
+          "standardized_coefficient": -1.8580104112625122
+        },
+        {
+          "feature": "Average Packet Size",
+          "standardized_coefficient": -1.8580104112625122
+        }
+      ]
+    },
+    "DDoS-LOIC-UDP": {
+      "near_perfect_in": [
+        "logistic_regression",
+        "random_forest"
+      ],
+      "validation_rows": 21,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Total Fwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Packet Length Mean",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Average Packet Size",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Fwd Bytes/Bulk Avg",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Fwd Packet/Bulk Avg",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 0.9121056493030082,
+          "recall": 1.0,
+          "f1": 0.9540326912746528
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Flow IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      },
+      "logistic_regression_coefficients": [
+        {
+          "feature": "Fwd Header Length",
+          "standardized_coefficient": 1.2578309774398804
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "standardized_coefficient": 1.1663689613342285
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "standardized_coefficient": 1.1624667644500732
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "standardized_coefficient": 1.1603224277496338
+        },
+        {
+          "feature": "Fwd Packet/Bulk Avg",
+          "standardized_coefficient": 1.0881378650665283
+        },
+        {
+          "feature": "Fwd Bytes/Bulk Avg",
+          "standardized_coefficient": 1.0866554975509644
+        },
+        {
+          "feature": "Subflow Fwd Packets",
+          "standardized_coefficient": 0.9300747513771057
+        },
+        {
+          "feature": "Dst Port",
+          "standardized_coefficient": -0.510788083076477
+        },
+        {
+          "feature": "Protocol",
+          "standardized_coefficient": 0.4747333526611328
+        },
+        {
+          "feature": "Flow Duration",
+          "standardized_coefficient": 0.46380844712257385
+        }
+      ]
+    },
+    "DoS GoldenEye": {
+      "near_perfect_in": [
+        "random_forest"
+      ],
+      "validation_rows": 188,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Bwd Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 0.9037020842789218,
+          "recall": 1.0,
+          "f1": 0.9494154487110552
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 0.7180851063829787,
+          "f1": 0.8359133126934984
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "precision_weighted": 1.0,
+          "recall": 0.6276595744680851,
+          "f1": 0.7712418300653594
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "precision_weighted": 0.4834569599017191,
+          "recall": 0.7978723404255319,
+          "f1": 0.6020886839835475
+        },
+        {
+          "feature": "Bwd Segment Size Avg",
+          "precision_weighted": 0.4834569599017191,
+          "recall": 0.7978723404255319,
+          "f1": 0.6020886839835475
+        },
+        {
+          "feature": "Idle Min",
+          "precision_weighted": 0.1693659689148557,
+          "recall": 0.7606382978723404,
+          "f1": 0.27704441132929475
+        },
+        {
+          "feature": "Active Min",
+          "precision_weighted": 0.1567575002492191,
+          "recall": 0.7606382978723404,
+          "f1": 0.25994398145802206
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Fwd Seg Size Min",
+            "f1_drop": 0.0473537604456824
+          },
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      }
+    },
+    "DoS Hulk": {
+      "near_perfect_in": [
+        "logistic_regression",
+        "random_forest"
+      ],
+      "validation_rows": 10616,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "FWD Init Win Bytes",
+          "precision_weighted": 0.8741209176140006,
+          "recall": 1.0,
+          "f1": 0.9328329985525908
+        },
+        {
+          "feature": "Bwd Header Length",
+          "precision_weighted": 0.8521604975408277,
+          "recall": 0.9945365486058779,
+          "f1": 0.9178600917252941
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "precision_weighted": 0.717879848301112,
+          "recall": 0.9983986435568952,
+          "f1": 0.8352144132561409
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 0.48109503420622346,
+          "recall": 1.0,
+          "f1": 0.6496477580374321
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "precision_weighted": 0.48109503420622346,
+          "recall": 1.0,
+          "f1": 0.6496477580374321
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 0.4802245610893532,
+          "recall": 1.0,
+          "f1": 0.648853658712348
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "precision_weighted": 0.4725881071410344,
+          "recall": 0.9681612660135644,
+          "f1": 0.6351437781448497
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "precision_weighted": 0.4657355783867029,
+          "recall": 0.9681612660135644,
+          "f1": 0.6289255031968823
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Fwd Seg Size Min",
+            "f1_drop": 0.0014977533699450651
+          },
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      },
+      "logistic_regression_coefficients": [
+        {
+          "feature": "FIN Flag Count",
+          "standardized_coefficient": 3.5417120456695557
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "standardized_coefficient": 3.300386905670166
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "standardized_coefficient": 2.362560510635376
+        },
+        {
+          "feature": "CWR Flag Count",
+          "standardized_coefficient": -2.214268445968628
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "standardized_coefficient": -1.9501644372940063
+        },
+        {
+          "feature": "Bwd IAT Std",
+          "standardized_coefficient": -1.9307823181152344
+        },
+        {
+          "feature": "PSH Flag Count",
+          "standardized_coefficient": -1.9151504039764404
+        },
+        {
+          "feature": "SYN Flag Count",
+          "standardized_coefficient": 1.8066822290420532
+        },
+        {
+          "feature": "ECE Flag Count",
+          "standardized_coefficient": -1.7612069845199585
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "standardized_coefficient": 1.6921652555465698
+        }
+      ]
+    },
+    "DoS Slowloris": {
+      "near_perfect_in": [
+        "random_forest"
+      ],
+      "validation_rows": 88,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Total Length of Fwd Packet",
+          "precision_weighted": 0.7962091170123718,
+          "recall": 0.8977272727272727,
+          "f1": 0.8439261869165783
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 1.0,
+          "recall": 0.6136363636363636,
+          "f1": 0.7605633802816901
+        },
+        {
+          "feature": "Fwd Bytes/Bulk Avg",
+          "precision_weighted": 1.0,
+          "recall": 0.6136363636363636,
+          "f1": 0.7605633802816901
+        },
+        {
+          "feature": "Fwd Bulk Rate Avg",
+          "precision_weighted": 1.0,
+          "recall": 0.6136363636363636,
+          "f1": 0.7605633802816901
+        },
+        {
+          "feature": "Bwd IAT Min",
+          "precision_weighted": 0.6527022977921755,
+          "recall": 0.8636363636363636,
+          "f1": 0.7434980764406222
+        },
+        {
+          "feature": "Bwd IAT Max",
+          "precision_weighted": 0.6280928984310385,
+          "recall": 0.7954545454545454,
+          "f1": 0.7019356512080479
+        },
+        {
+          "feature": "Idle Std",
+          "precision_weighted": 0.7238495169317458,
+          "recall": 0.6022727272727273,
+          "f1": 0.6574881382207015
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "precision_weighted": 0.7200207878844338,
+          "recall": 0.5909090909090909,
+          "f1": 0.6491069218683212
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Fwd Seg Size Min",
+            "f1_drop": 0.4789915966386554
+          },
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      }
+    },
+    "SSH-BruteForce": {
+      "near_perfect_in": [
+        "logistic_regression",
+        "random_forest"
+      ],
+      "validation_rows": 1048,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "precision_weighted": 0.9812687750306917,
+          "recall": 1.0,
+          "f1": 0.9905458435496627
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "precision_weighted": 0.880646449604158,
+          "recall": 1.0,
+          "f1": 0.9365358914638295
+        },
+        {
+          "feature": "Packet Length Max",
+          "precision_weighted": 0.880646449604158,
+          "recall": 1.0,
+          "f1": 0.9365358914638295
+        },
+        {
+          "feature": "PSH Flag Count",
+          "precision_weighted": 0.8675194044978899,
+          "recall": 1.0,
+          "f1": 0.9290606591915281
+        },
+        {
+          "feature": "Bwd Init Win Bytes",
+          "precision_weighted": 0.8136243430883399,
+          "recall": 1.0,
+          "f1": 0.8972357987904543
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "precision_weighted": 0.7891135279549522,
+          "recall": 1.0,
+          "f1": 0.8821279540118945
+        },
+        {
+          "feature": "Dst Port",
+          "precision_weighted": 0.70001791327687,
+          "recall": 1.0,
+          "f1": 0.8235418083654781
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Total TCP Flow Time",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Flow IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      },
+      "logistic_regression_coefficients": [
+        {
+          "feature": "PSH Flag Count",
+          "standardized_coefficient": 1.4655609130859375
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "standardized_coefficient": 1.4120841026306152
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "standardized_coefficient": 1.3797365427017212
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "standardized_coefficient": 1.3441413640975952
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "standardized_coefficient": 1.1257919073104858
+        },
+        {
+          "feature": "Bwd Segment Size Avg",
+          "standardized_coefficient": -1.0488033294677734
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "standardized_coefficient": -1.0488033294677734
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "standardized_coefficient": 0.9118275046348572
+        },
+        {
+          "feature": "Active Std",
+          "standardized_coefficient": -0.9049282073974609
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "standardized_coefficient": -0.8087462186813354
+        }
+      ]
+    },
+    "Web Attack": {
+      "near_perfect_in": [
+        "random_forest"
+      ],
+      "validation_rows": 34,
+      "share_matching_a_train_row_without_dst_port": 0.0,
+      "best_single_features": [
+        {
+          "feature": "Fwd PSH Flags",
+          "precision_weighted": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "precision_weighted": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697
+        },
+        {
+          "feature": "PSH Flag Count",
+          "precision_weighted": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "precision_weighted": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "precision_weighted": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "feature": "Fwd Header Length",
+          "precision_weighted": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "feature": "Packet Length Mean",
+          "precision_weighted": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      ],
+      "random_forest_permutation": {
+        "note": "Drop in F1 on a validation subsample when one feature is shuffled. Correlated features can hide each other.",
+        "baseline_f1": 1.0,
+        "top": [
+          {
+            "feature": "Dst Port",
+            "f1_drop": 0.11475409836065575
+          },
+          {
+            "feature": "Flow IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Max",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Fwd IAT Min",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Total",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Mean",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "f1_drop": 0.0
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "f1_drop": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "random_forest_impurity_importance": [
+    {
+      "feature": "Dst Port",
+      "importance": 0.07150484501624775
+    },
+    {
+      "feature": "FWD Init Win Bytes",
+      "importance": 0.049452563569027906
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "importance": 0.04635890857806513
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "importance": 0.03378706631430764
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "importance": 0.027929773530045648
+    },
+    {
+      "feature": "Total Length of Bwd Packet",
+      "importance": 0.02781196513467636
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "importance": 0.025697421151491855
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "importance": 0.0255970798054233
+    },
+    {
+      "feature": "Total TCP Flow Time",
+      "importance": 0.02484685613289961
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "importance": 0.024602092600603843
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "importance": 0.022163680615135496
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "importance": 0.021533589672520854
+    },
+    {
+      "feature": "Fwd Act Data Pkts",
+      "importance": 0.020913158548557194
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "importance": 0.020740769477435084
+    },
+    {
+      "feature": "Total Length of Fwd Packet",
+      "importance": 0.02058907919980226
+    }
+  ]
+}

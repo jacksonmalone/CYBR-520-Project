@@ -1,0 +1,72 @@
+{
+  "stages": {
+    "load data": {
+      "seconds": 10.4,
+      "peak_memory_gb_so_far": 3.94
+    },
+    "impute and scale": {
+      "seconds": 32.5,
+      "peak_memory_gb_so_far": 9.72
+    },
+    "logistic_regression: train": {
+      "seconds": 154.1,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "logistic_regression: predict validation": {
+      "seconds": 0.1,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "logistic_regression: metrics and save": {
+      "seconds": 0.5,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_balanced: train": {
+      "seconds": 69.0,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_balanced: predict validation": {
+      "seconds": 0.4,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_balanced: metrics and save": {
+      "seconds": 0.3,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_unweighted: train": {
+      "seconds": 161.7,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_unweighted: predict validation": {
+      "seconds": 0.4,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "random_forest_unweighted: metrics and save": {
+      "seconds": 0.3,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "leakage checks": {
+      "seconds": 28.4,
+      "peak_memory_gb_so_far": 9.84
+    },
+    "distributions and reports": {
+      "seconds": 8.3,
+      "peak_memory_gb_so_far": 9.84
+    }
+  },
+  "total_seconds": 466.4,
+  "peak_memory_gb": 9.84,
+  "random_forest_total_nodes": {
+    "random_forest_balanced": 89278,
+    "random_forest_unweighted": 117750
+  },
+  "logistic_regression_convergence": {
+    "iterations": 418,
+    "max_iter": 1000,
+    "converged": true
+  },
+  "model_file_mb": {
+    "logistic_regression": 0.0,
+    "random_forest_balanced": 3.0,
+    "random_forest_unweighted": 3.2
+  }
+}
