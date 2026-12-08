@@ -3,6 +3,7 @@
 Usage:
     python 03_train.py --sample-frac 0.05      # small trial run
     python 03_train.py                         # full run, writes results/primary/
+    python 03_train.py --ablation no_dst_port  # writes results/ablation_no_dst_port/
 
 Only train.parquet and val.parquet are opened. Neither test set is ever loaded.
 
@@ -12,7 +13,8 @@ Targets:
     "attack" means the predicted class is not BENIGN.
 
 Inputs:
-    Only the columns listed in features.json. Median imputation is fit on train
+    Only the columns listed in features.json, minus the columns of --ablation
+    (named in features.json under "ablations_drop"). Median imputation is fit on train
     for both models. Standard scaling is fit on train and used by logistic
     regression only.
 
@@ -105,9 +107,21 @@ class Timer:
 class Data:
     """Reads the train and validation files. Test files cannot be requested."""
 
-    def __init__(self, folder: Path, sample_frac: float, seed: int) -> None:
+    def __init__(self, folder: Path, sample_frac: float, seed: int,
+                 ablation: str | None = None) -> None:
         self.paths = {s: folder / f"{s}.parquet" for s in ("train", "val")}
-        self.features = json.loads((folder / "features.json").read_text())["features"]
+        spec = json.loads((folder / "features.json").read_text())
+        self.features = spec["features"]
+        self.dropped = []
+        if ablation:
+            choices = spec.get("ablations_drop", {})
+            if ablation not in choices:
+                raise SystemExit(f"Unknown ablation {ablation!r}; choose from {sorted(choices)}")
+            self.dropped = choices[ablation]
+            missing = set(self.dropped) - set(self.features)
+            if missing:
+                raise SystemExit(f"Ablation columns not in features: {missing}")
+            self.features = [c for c in self.features if c not in self.dropped]
         self.con = duckdb.connect()
         self.con.execute("SET enable_progress_bar = false")
         for split, path in self.paths.items():
@@ -552,15 +566,20 @@ def main() -> None:
                         help="Random Forest bootstrap fraction (default: all rows)")
     parser.add_argument("--lr-max-iter", type=int, default=1000)
     parser.add_argument("--jobs", type=int, default=-1)
+    parser.add_argument("--ablation", help="drop the columns listed under this name "
+                        "in features.json's ablations_drop")
     args = parser.parse_args()
     if not 0 < args.sample_frac <= 1:
         parser.error("--sample-frac must be in (0, 1]")
     out = args.out_dir or Path("results") / (
-        "primary" if args.sample_frac == 1 else f"sample_{args.sample_frac:g}")
+        ("primary" if args.sample_frac == 1 else f"sample_{args.sample_frac:g}")
+        if not args.ablation else
+        f"ablation_{args.ablation}" + ("" if args.sample_frac == 1
+                                       else f"_sample_{args.sample_frac:g}"))
     (out / "models").mkdir(parents=True, exist_ok=True)
 
     timer = Timer()
-    data = Data(args.data_dir, args.sample_frac, args.seed)
+    data = Data(args.data_dir, args.sample_frac, args.seed, args.ablation)
     X_train, train_labels, _ = data.load("train")
     X_val, val_labels, w_val = data.load("val")
     classes = [BENIGN] + sorted(set(train_labels) - {BENIGN})
@@ -661,6 +680,7 @@ def main() -> None:
         "train_rows": len(y_train), "validation_rows": len(y_val),
         "classes": classes,
         "train_rows_per_class": dict(zip(classes, np.bincount(y_train).tolist())),
+        "ablation": args.ablation, "dropped_features": data.dropped,
         "features": data.features,
         "imputation": "median, fit on train",
         "scaling": "standard, fit on train, logistic regression only",
