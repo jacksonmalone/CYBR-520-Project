@@ -1,0 +1,374 @@
+{
+  "day": "Wednesday-21-02-2018",
+  "training_rows": 3007647,
+  "training_rows_per_class": {
+    "BENIGN": 1318138,
+    "Botnet Ares": 100045,
+    "DDoS-LOIC-HTTP": 202530,
+    "DDoS-LOIC-UDP": 558,
+    "DoS GoldenEye": 15792,
+    "DoS Hulk": 1262212,
+    "DoS Slowloris": 5943,
+    "Infiltration - Communication Victim Attacker": 144,
+    "Infiltration - Dropbox Download": 61,
+    "Infiltration - NMAP Portscan": 36084,
+    "SSH-BruteForce": 65938,
+    "Web Attack": 202
+  },
+  "unseen_classes": [
+    "DDoS-HOIC"
+  ],
+  "models": {
+    "logistic_regression": {
+      "train_seconds": 109.6,
+      "holdout_all_rows": {
+        "rows": 1073263,
+        "per_class": {
+          "BENIGN": {
+            "rows": 171137,
+            "false_positive_rate_weighted": 0.08312053144985548,
+            "false_positive_rows": 14225
+          },
+          "DDoS-HOIC": {
+            "rows": 900734,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0011590547264786273,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 1392,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.0027002879863788428,
+          "precision_weighted": 0.008489755568225638,
+          "false_positive_rate_weighted": 0.08312053144985548,
+          "missed_attack_rows": 899690,
+          "pr_auc_weighted": 0.17744071844321965
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.004869004607118223,
+          "false_positive_rate_weighted": 0.08312053144985548,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.8635246217524686
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 0.08553951062976335,
+            "false_positive_rows": 2559
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.00554748197417696,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.006803480590891012,
+          "precision_weighted": 0.018694736594368603,
+          "false_positive_rate_weighted": 0.08553951062976335,
+          "missed_attack_rows": 142334,
+          "pr_auc_weighted": 0.17220505020401788
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.0035241627271144615,
+          "false_positive_rate_weighted": 0.08553951062976335,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.7510420320592601
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 0.0900855729375585,
+            "false_positive_rows": 2695
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9999091722094908,
+            "recall_as_any_attack": 0.9999091722094908,
+            "precision_weighted": 1.0,
+            "f1": 0.9999545840422298
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9999092869254548,
+          "precision_weighted": 0.7266728632483336,
+          "false_positive_rate_weighted": 0.0900855729375585,
+          "missed_attack_rows": 13,
+          "pr_auc_weighted": 0.9950036953537418
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.0033469152314425208,
+          "false_positive_rate_weighted": 0.0900855729375585,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.8190082412122324
+        }
+      }
+    },
+    "random_forest_balanced": {
+      "train_seconds": 51.2,
+      "holdout_all_rows": {
+        "rows": 1073263,
+        "per_class": {
+          "BENIGN": {
+            "rows": 171137,
+            "false_positive_rate_weighted": 4.0902801472673475e-05,
+            "false_positive_rows": 7
+          },
+          "DDoS-HOIC": {
+            "rows": 900734,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 3.3306170301109982e-06,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 1392,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.0015463471843179333,
+          "precision_weighted": 0.908795549679611,
+          "false_positive_rate_weighted": 4.0902801472673475e-05,
+          "missed_attack_rows": 900731,
+          "pr_auc_weighted": 0.9991813530830358
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.9086169507366288,
+          "false_positive_rate_weighted": 4.0902801472673475e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.985584680357294
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 6.685385746757587e-05,
+            "false_positive_rows": 2
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 1.397350623218378e-05,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.0012769609724441592,
+          "precision_weighted": 0.8206314929852601,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 143126,
+          "pr_auc_weighted": 0.9975421589580793
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.8190082412122324,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 6.685385746757587e-05,
+            "false_positive_rows": 2
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9881714269744565,
+            "recall_as_any_attack": 0.9881714269744565,
+            "precision_weighted": 1.0,
+            "f1": 0.9940505265969223
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9881863665226888,
+          "precision_weighted": 0.999717632874885,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 1693,
+          "pr_auc_weighted": 0.9999836703316517
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.8190082412122324,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      }
+    },
+    "random_forest_unweighted": {
+      "train_seconds": 121.9,
+      "holdout_all_rows": {
+        "rows": 1073263,
+        "per_class": {
+          "BENIGN": {
+            "rows": 171137,
+            "false_positive_rate_weighted": 3.5059506993111967e-05,
+            "false_positive_rows": 6
+          },
+          "DDoS-HOIC": {
+            "rows": 900734,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.022337338215277763,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 1392,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.023845892924048304,
+          "precision_weighted": 0.9944527192392387,
+          "false_positive_rate_weighted": 3.5059506993111967e-05,
+          "missed_attack_rows": 880614,
+          "pr_auc_weighted": 0.9994160048649133
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.9206356692012604,
+          "false_positive_rate_weighted": 3.5059506993111967e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.985277985095252
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 6.685385746757587e-05,
+            "false_positive_rows": 2
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.045672405119892685,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.046877725753441866,
+          "precision_weighted": 0.9940812365895946,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 136591,
+          "pr_auc_weighted": 0.9986974010446612
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.8190082412122324,
+          "false_positive_rate_weighted": 6.685385746757587e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 173225,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29916,
+            "false_positive_rate_weighted": 3.3426928733787935e-05,
+            "false_positive_rows": 1
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9881854004806886,
+            "recall_as_any_attack": 0.9881854004806886,
+            "precision_weighted": 1.0,
+            "f1": 0.9940575966826559
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 181,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9882003223803111,
+          "precision_weighted": 0.9998587984956943,
+          "false_positive_rate_weighted": 3.3426928733787935e-05,
+          "missed_attack_rows": 1691,
+          "pr_auc_weighted": 0.9999972251846994
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.9004997587767112,
+          "false_positive_rate_weighted": 3.3426928733787935e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[load data] 6.3 s, peak memory 3.29 GB
+
+===== held-out day Tuesday-20-02-2018 =====
+training rows 3,565,852; scored rows 410,072 (val rows 68,239); unseen classes ['DDoS-LOIC-HTTP']
+[Tuesday-20-02-2018: prepare] 37.8 s, peak memory 7.57 GB
+[Tuesday-20-02-2018: logistic_regression] 126.3 s, peak memory 7.57 GB
+[Tuesday-20-02-2018: random_forest_balanced] 68.4 s, peak memory 7.57 GB
+[Tuesday-20-02-2018: random_forest_unweighted] 151.2 s, peak memory 7.57 GB
+
+===== held-out day Wednesday-21-02-2018 =====
+training rows 3,007,647; scored rows 1,073,263 (val rows 173,225); unseen classes ['DDoS-HOIC']
+[Wednesday-21-02-2018: prepare] 26.3 s, peak memory 10.86 GB
+[Wednesday-21-02-2018: logistic_regression] 110.3 s, peak memory 10.86 GB
+[Wednesday-21-02-2018: random_forest_balanced] 51.5 s, peak memory 10.86 GB
+[Wednesday-21-02-2018: random_forest_unweighted] 122.2 s, peak memory 10.86 GB
+
+===== held-out day Thursday-22-02-2018 =====
+training rows 3,760,769; scored rows 178,099 (val rows 31,183); unseen classes []
+[Thursday-22-02-2018: prepare] 33.4 s, peak memory 11.93 GB
+[Thursday-22-02-2018: logistic_regression] 126.2 s, peak memory 11.93 GB
+[Thursday-22-02-2018: random_forest_balanced] 66.3 s, peak memory 11.93 GB
+[Thursday-22-02-2018: random_forest_unweighted] 137.5 s, peak memory 11.93 GB
+
+===== held-out day Friday-23-02-2018 =====
+training rows 3,764,453; scored rows 173,576 (val rows 30,344); unseen classes []
+[Friday-23-02-2018: prepare] 33.7 s, peak memory 11.93 GB
+[Friday-23-02-2018: logistic_regression] 139.8 s, peak memory 11.93 GB
+[Friday-23-02-2018: random_forest_balanced] 67.7 s, peak memory 11.93 GB
+[Friday-23-02-2018: random_forest_unweighted] 138.6 s, peak memory 11.93 GB
+
+===== held-out day Wednesday-28-02-2018 =====
+training rows 3,723,786; scored rows 221,005 (val rows 37,106); unseen classes []
+[Wednesday-28-02-2018: prepare] 32.5 s, peak memory 11.93 GB
+[Wednesday-28-02-2018: logistic_regression] 121.3 s, peak memory 11.93 GB
+[Wednesday-28-02-2018: random_forest_balanced] 72.8 s, peak memory 11.93 GB
+[Wednesday-28-02-2018: random_forest_unweighted] 138.5 s, peak memory 11.93 GB
+
+===== held-out day Thursday-01-03-2018 =====
+training rows 3,729,666; scored rows 214,008 (val rows 35,989); unseen classes []
+[Thursday-01-03-2018: prepare] 35.5 s, peak memory 11.93 GB
+[Thursday-01-03-2018: logistic_regression] 115.9 s, peak memory 11.93 GB
+[Thursday-01-03-2018: random_forest_balanced] 61.8 s, peak memory 11.93 GB
+[Thursday-01-03-2018: random_forest_unweighted] 134.5 s, peak memory 11.93 GB
+Outputs in results/holdout_day/

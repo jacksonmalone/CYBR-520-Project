@@ -1,0 +1,310 @@
+{
+  "day": "Thursday-22-02-2018",
+  "training_rows": 3760769,
+  "training_rows_per_class": {
+    "BENIGN": 1312532,
+    "Botnet Ares": 100045,
+    "DDoS-HOIC": 757606,
+    "DDoS-LOIC-HTTP": 202530,
+    "DDoS-LOIC-UDP": 1769,
+    "DoS GoldenEye": 15792,
+    "DoS Hulk": 1262212,
+    "DoS Slowloris": 5943,
+    "Infiltration - Communication Victim Attacker": 144,
+    "Infiltration - Dropbox Download": 61,
+    "Infiltration - NMAP Portscan": 36084,
+    "SSH-BruteForce": 65938,
+    "Web Attack": 113
+  },
+  "unseen_classes": [],
+  "models": {
+    "logistic_regression": {
+      "train_seconds": 125.7,
+      "holdout_all_rows": {
+        "rows": 178099,
+        "per_class": {
+          "BENIGN": {
+            "rows": 177994,
+            "false_positive_rate_weighted": 0.08937940908743587,
+            "false_positive_rows": 15909
+          },
+          "Web Attack": {
+            "rows": 105,
+            "recall_as_class": 0.9714285714285714,
+            "recall_as_any_attack": 0.9714285714285714,
+            "precision_weighted": 0.028961011369628083,
+            "f1": 0.05624519564314491
+          }
+        },
+        "binary": {
+          "recall": 0.9714285714285714,
+          "precision_weighted": 0.00032047271538629635,
+          "false_positive_rate_weighted": 0.08937940908743587,
+          "missed_attack_rows": 3,
+          "pr_auc_weighted": 0.03718127764109428
+        },
+        "binary_seen_classes": {
+          "recall": 0.9714285714285714,
+          "precision_weighted": 0.00032047271538629635,
+          "false_positive_rate_weighted": 0.08937940908743587,
+          "missed_attack_rows": 3,
+          "pr_auc_weighted": 0.03718127764109428
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 0.10276895434273428,
+            "false_positive_rows": 3203
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.021164220570129146,
+            "f1": 0.041451159654444
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.00024970588008104653,
+          "false_positive_rate_weighted": 0.10276895434273428,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.02363691888866893
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.00024970588008104653,
+          "false_positive_rate_weighted": 0.10276895434273428,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.02363691888866893
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 0.09564603587127408,
+            "false_positive_rows": 2981
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.015151658785052521,
+            "f1": 0.029851025024549015
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.00026829690068431696,
+          "false_positive_rate_weighted": 0.09564603587127408,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.03971220645107586
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.00026829690068431696,
+          "false_positive_rate_weighted": 0.09564603587127408,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.03971220645107586
+        }
+      }
+    },
+    "random_forest_balanced": {
+      "train_seconds": 66.2,
+      "holdout_all_rows": {
+        "rows": 178099,
+        "per_class": {
+          "BENIGN": {
+            "rows": 177994,
+            "false_positive_rate_weighted": 4.494534310823189e-05,
+            "false_positive_rows": 8
+          },
+          "Web Attack": {
+            "rows": 105,
+            "recall_as_class": 0.9523809523809523,
+            "recall_as_any_attack": 0.9523809523809523,
+            "precision_weighted": 1.0,
+            "f1": 0.975609756097561
+          }
+        },
+        "binary": {
+          "recall": 0.9523809523809523,
+          "precision_weighted": 0.38461693885850273,
+          "false_positive_rate_weighted": 4.494534310823189e-05,
+          "missed_attack_rows": 5,
+          "pr_auc_weighted": 0.47382806535143085
+        },
+        "binary_seen_classes": {
+          "recall": 0.9523809523809523,
+          "precision_weighted": 0.38461693885850273,
+          "false_positive_rate_weighted": 4.494534310823189e-05,
+          "missed_attack_rows": 5,
+          "pr_auc_weighted": 0.47382806535143085
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 3.20852183399108e-05,
+            "false_positive_rows": 1
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.3286130776713262
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.3286130776713262
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 3.20852183399108e-05,
+            "false_positive_rows": 1
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.41485994561683837
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.41485994561683837
+        }
+      }
+    },
+    "random_forest_unweighted": {
+      "train_seconds": 137.5,
+      "holdout_all_rows": {
+        "rows": 178099,
+        "per_class": {
+          "BENIGN": {
+            "rows": 177994,
+            "false_positive_rate_weighted": 3.932717276461574e-05,
+            "false_positive_rows": 7
+          },
+          "Web Attack": {
+            "rows": 105,
+            "recall_as_class": 0.9047619047619048,
+            "recall_as_any_attack": 0.9047619047619048,
+            "precision_weighted": 1.0,
+            "f1": 0.9500000000000001
+          }
+        },
+        "binary": {
+          "recall": 0.9047619047619048,
+          "precision_weighted": 0.40425691565556493,
+          "false_positive_rate_weighted": 3.932717276461574e-05,
+          "missed_attack_rows": 10,
+          "pr_auc_weighted": 0.6093950319730117
+        },
+        "binary_seen_classes": {
+          "recall": 0.9047619047619048,
+          "precision_weighted": 0.40425691565556493,
+          "false_positive_rate_weighted": 3.932717276461574e-05,
+          "missed_attack_rows": 10,
+          "pr_auc_weighted": 0.6093950319730117
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 3.20852183399108e-05,
+            "false_positive_rows": 1
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 0.9375,
+            "recall_as_any_attack": 0.9375,
+            "precision_weighted": 1.0,
+            "f1": 0.967741935483871
+          }
+        },
+        "binary": {
+          "recall": 0.9375,
+          "precision_weighted": 0.42857378586574185,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 1,
+          "pr_auc_weighted": 0.3276466320907788
+        },
+        "binary_seen_classes": {
+          "recall": 0.9375,
+          "precision_weighted": 0.42857378586574185,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 1,
+          "pr_auc_weighted": 0.3276466320907788
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 31183,
+        "per_class": {
+          "BENIGN": {
+            "rows": 31167,
+            "false_positive_rate_weighted": 3.20852183399108e-05,
+            "false_positive_rows": 1
+          },
+          "Web Attack": {
+            "rows": 16,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.40037685257700667
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.4444468211399939,
+          "false_positive_rate_weighted": 3.20852183399108e-05,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.40037685257700667
+        }
+      }
+    }
+  }
+}
