@@ -9,6 +9,10 @@ fig2_detection_curve.png    recall against benign FPR on validation (log scale),
                             the 0.1% and 1% targets
 fig3_fpr_val_vs_test.png    benign FPR at the frozen 0.1% thresholds, validation vs test
 fig4_suspect_columns.png    validation macro-F1 of forests trained on suspect columns only
+fig5_confusion_test.png     test-set confusion matrix (row %) of the host-feature unweighted
+                            forest, from the single test evaluation
+fig6_feature_importance.png top 6 features by permutation importance, balanced forests,
+                            original vs host features
 """
 import json
 from pathlib import Path
@@ -17,6 +21,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
 
 OUT = Path("results/figures")
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"   # validated categorical slots 1-3
@@ -160,9 +165,62 @@ def fig4() -> None:
     plt.close(fig)
 
 
+def fig5() -> None:
+    test = json.loads(Path("results/test_evaluation/metrics.json").read_text())
+    classes = test["classes"]
+    names = [SHORT.get(c, c).replace("Comm. Victim Attacker", "Comm. Victim Att.")
+             for c in classes]
+    cm = np.array(test["models"]["host__random_forest_unweighted"]["argmax"]
+                  ["confusion_counts"], float)
+    share = cm / cm.sum(axis=1, keepdims=True) * 100
+    ramp = LinearSegmentedColormap.from_list("blue", ["#ffffff", "#cfe0f7", BLUE, "#0d3c78"])
+    fig, ax = plt.subplots(figsize=(8.2, 6.6))
+    ax.imshow(share, cmap=ramp, vmin=0, vmax=100)
+    for i in range(len(classes)):
+        for j in range(len(classes)):
+            if cm[i, j] > 0:
+                v = share[i, j]
+                ax.text(j, i, f"{v:.0f}" if v >= 1 else "<1", ha="center", va="center",
+                        fontsize=8, color="white" if v > 55 else TEXT)
+    ax.set_xticks(range(len(classes)))
+    ax.set_xticklabels(names, rotation=60, ha="right", fontsize=8)
+    ax.set_yticks(range(len(classes)))
+    ax.set_yticklabels([f"{n} ({int(cm[i].sum()):,})" for i, n in enumerate(names)], fontsize=8)
+    ax.set_xlabel("Predicted class")
+    ax.set_ylabel("True class (test rows)")
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.tick_params(length=0)
+    fig.savefig(OUT / "fig5_confusion_test.png")
+    plt.close(fig)
+
+
+def fig6() -> None:
+    top = json.loads(Path("results/feature_checks/checks.json").read_text())["top"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6))
+    for ax, key, title, color in zip(
+            axes, ("original__random_forest_balanced", "host__random_forest_balanced"),
+            ("Original features", "Host features"), (BLUE, ORANGE)):
+        rows = top[key]["permutation_top"][:6][::-1]
+        ax.barh(range(len(rows)), [r["macro_f1_drop"] for r in rows], color=color, height=0.6)
+        ax.set_yticks(range(len(rows)))
+        ax.set_yticklabels([r["feature"] for r in rows], fontsize=9)
+        for k, r in enumerate(rows):
+            ax.text(r["macro_f1_drop"] + 0.002, k, f"{r['macro_f1_drop']:.3f}", va="center",
+                    fontsize=8, color=TEXT)
+        ax.set_title(f"{title} (balanced forest)", loc="left")
+        ax.set_xlim(0, 0.11)
+        ax.set_xlabel("Drop in macro-F1 when shuffled")
+        ax.tick_params(axis="y", length=0)
+        grid(ax)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(OUT / "fig6_feature_importance.png")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (fig1, fig2, fig3, fig4):
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6):
         f()
         print(f"{f.__name__} done", flush=True)
 
