@@ -1,0 +1,13 @@
+{
+  "rule": "flag if either forest's score exceeds its threshold; both thresholds at the same per-forest benign FPR q, the largest q with combined benign FPR on validation <= target",
+  "targets": [
+    0.001,
+    0.01
+  ],
+  "original_scores": "results/leave_one_attack_out_scores",
+  "host_scores": "results/host_leave_one_attack_out_scores",
+  "search_steps": 50,
+  "splits_loaded": [
+    "val (labels, weights, tag)"
+  ]
+}

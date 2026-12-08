@@ -1,0 +1,575 @@
+{
+  "left_out": "Infiltration - NMAP Portscan",
+  "training_rows": 3871601,
+  "left_out_rows": {
+    "train": 36084,
+    "val": 4193
+  },
+  "models": {
+    "random_forest_balanced": {
+      "train_seconds": 66.2,
+      "left_out_all_rows": {
+        "rows": 40277,
+        "recall_as_any_attack": 0.0,
+        "predicted_as": {
+          "BENIGN": 40277
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.12,
+            "recall_as_any_attack": 0.00945949301089952
+          },
+          "0.01": {
+            "threshold": 0.010000000000000009,
+            "recall_as_any_attack": 0.08525957742632272
+          }
+        }
+      },
+      "left_out_val_rows": {
+        "rows": 4193,
+        "recall_as_any_attack": 0.0,
+        "predicted_as": {
+          "BENIGN": 4193
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.12,
+            "recall_as_any_attack": 0.007870259957071309
+          },
+          "0.01": {
+            "threshold": 0.010000000000000009,
+            "recall_as_any_attack": 0.049129501550202716
+          }
+        }
+      },
+      "baseline_left_out_val_rows": {
+        "rows": 4193,
+        "recall_as_any_attack": 1.0,
+        "predicted_as": {
+          "Infiltration - NMAP Portscan": 4193
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.08999999999999997,
+            "recall_as_any_attack": 1.0
+          },
+          "0.01": {
+            "threshold": 0.020000000000000018,
+            "recall_as_any_attack": 1.0
+          }
+        },
+        "recall_as_class": 1.0
+      },
+      "val_rows": {
+        "rows": 664949,
+        "per_class": {
+          "BENIGN": {
+            "rows": 308869,
+            "false_positive_rate_weighted": 3.23757547361952e-06,
+            "false_positive_rows": 1
+          },
+          "Botnet Ares": {
+            "rows": 20424,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9637247778212509,
+            "recall_as_any_attack": 0.9637247778212509,
+            "precision_weighted": 1.0,
+            "f1": 0.9815273389690603
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 259,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.9283176654125176,
+            "f1": 0.9628264907420492
+          },
+          "DoS GoldenEye": {
+            "rows": 2346,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Hulk": {
+            "rows": 132699,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Slowloris": {
+            "rows": 1088,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Infiltration - Communication Victim Attacker": {
+            "rows": 31,
+            "recall_as_class": 0.8709677419354839,
+            "recall_as_any_attack": 0.8709677419354839,
+            "precision_weighted": 1.0,
+            "f1": 0.9310344827586207
+          },
+          "Infiltration - Dropbox Download": {
+            "rows": 7,
+            "recall_as_class": 0.7142857142857143,
+            "recall_as_any_attack": 0.7142857142857143,
+            "precision_weighted": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "Infiltration - NMAP Portscan": {
+            "rows": 4193,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "SSH-BruteForce": {
+            "rows": 13096,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Web Attack": {
+            "rows": 34,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9736267130981802,
+          "precision_weighted": 0.9999423166896556,
+          "false_positive_rate_weighted": 3.23757547361952e-06,
+          "missed_attack_rows": 9391,
+          "pr_auc_weighted": 0.9894855892611556
+        },
+        "binary_seen_classes": {
+          "recall": 0.9852282124659336,
+          "precision_weighted": 0.9999423166896556,
+          "false_positive_rate_weighted": 3.23757547361952e-06,
+          "missed_attack_rows": 5198,
+          "pr_auc_weighted": 0.9999955346146453
+        }
+      },
+      "val_benign_fpr": {
+        "argmax": {
+          "all": 3.23757547361952e-06
+        },
+        "0.001": {
+          "all": 0.00015540545042055538
+        },
+        "0.01": {
+          "all": 0.007242546576303208
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 664949,
+        "per_class": {
+          "BENIGN": {
+            "rows": 308869,
+            "false_positive_rate_weighted": 3.885135244489326e-05,
+            "false_positive_rows": 12
+          },
+          "Botnet Ares": {
+            "rows": 20424,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9881714269744565,
+            "recall_as_any_attack": 0.9881714269744565,
+            "precision_weighted": 1.0,
+            "f1": 0.9940505265969223
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 259,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.9283176654125176,
+            "f1": 0.9628264907420492
+          },
+          "DoS GoldenEye": {
+            "rows": 2346,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Hulk": {
+            "rows": 132699,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Slowloris": {
+            "rows": 1088,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Infiltration - Communication Victim Attacker": {
+            "rows": 31,
+            "recall_as_class": 0.8709677419354839,
+            "recall_as_any_attack": 0.8709677419354839,
+            "precision_weighted": 1.0,
+            "f1": 0.9310344827586207
+          },
+          "Infiltration - Dropbox Download": {
+            "rows": 7,
+            "recall_as_class": 0.7142857142857143,
+            "recall_as_any_attack": 0.7142857142857143,
+            "precision_weighted": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "Infiltration - NMAP Portscan": {
+            "rows": 4193,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.9501483017426161,
+            "f1": 0.9744369706586737
+          },
+          "SSH-BruteForce": {
+            "rows": 13096,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Web Attack": {
+            "rows": 34,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9952286003145361,
+          "precision_weighted": 0.9993232362520096,
+          "false_positive_rate_weighted": 3.885135244489326e-05,
+          "missed_attack_rows": 1699,
+          "pr_auc_weighted": 0.9998697351184153
+        },
+        "binary_seen_classes": {
+          "recall": 0.9951717454751099,
+          "precision_weighted": 0.9993151385245483,
+          "false_positive_rate_weighted": 3.885135244489326e-05,
+          "missed_attack_rows": 1699,
+          "pr_auc_weighted": 0.9998680302400877
+        }
+      }
+    },
+    "random_forest_unweighted": {
+      "train_seconds": 123.6,
+      "left_out_all_rows": {
+        "rows": 40277,
+        "recall_as_any_attack": 0.0,
+        "predicted_as": {
+          "BENIGN": 40277
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.040000000000000036,
+            "recall_as_any_attack": 0.06802889986841125
+          },
+          "0.01": {
+            "threshold": 0.0,
+            "recall_as_any_attack": 0.16624872756163567
+          }
+        }
+      },
+      "left_out_val_rows": {
+        "rows": 4193,
+        "recall_as_any_attack": 0.0,
+        "predicted_as": {
+          "BENIGN": 4193
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.040000000000000036,
+            "recall_as_any_attack": 0.04340567612687813
+          },
+          "0.01": {
+            "threshold": 0.0,
+            "recall_as_any_attack": 0.09587407584068686
+          }
+        }
+      },
+      "baseline_left_out_val_rows": {
+        "rows": 4193,
+        "recall_as_any_attack": 0.9997615072740281,
+        "predicted_as": {
+          "Infiltration - NMAP Portscan": 4192,
+          "BENIGN": 1
+        },
+        "at_fpr": {
+          "0.001": {
+            "threshold": 0.06000000000000005,
+            "recall_as_any_attack": 1.0
+          },
+          "0.01": {
+            "threshold": 0.010000000000000009,
+            "recall_as_any_attack": 1.0
+          }
+        },
+        "recall_as_class": 0.9997615072740281
+      },
+      "val_rows": {
+        "rows": 664949,
+        "per_class": {
+          "BENIGN": {
+            "rows": 308869,
+            "false_positive_rate_weighted": 0.0,
+            "false_positive_rows": 0
+          },
+          "Botnet Ares": {
+            "rows": 20424,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9880316919121346,
+            "recall_as_any_attack": 0.9880316919121346,
+            "precision_weighted": 1.0,
+            "f1": 0.99397982027321
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 259,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS GoldenEye": {
+            "rows": 2346,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Hulk": {
+            "rows": 132699,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Slowloris": {
+            "rows": 1088,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Infiltration - Communication Victim Attacker": {
+            "rows": 31,
+            "recall_as_class": 0.8387096774193549,
+            "recall_as_any_attack": 0.8387096774193549,
+            "precision_weighted": 1.0,
+            "f1": 0.9122807017543859
+          },
+          "Infiltration - Dropbox Download": {
+            "rows": 7,
+            "recall_as_class": 0.7142857142857143,
+            "recall_as_any_attack": 0.7142857142857143,
+            "precision_weighted": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "Infiltration - NMAP Portscan": {
+            "rows": 4193,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "SSH-BruteForce": {
+            "rows": 13096,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Web Attack": {
+            "rows": 34,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9833941810829027,
+          "precision_weighted": 1.0,
+          "false_positive_rate_weighted": 0.0,
+          "missed_attack_rows": 5913,
+          "pr_auc_weighted": 0.9898669472254678
+        },
+        "binary_seen_classes": {
+          "recall": 0.9951120672261266,
+          "precision_weighted": 1.0,
+          "false_positive_rate_weighted": 0.0,
+          "missed_attack_rows": 1720,
+          "pr_auc_weighted": 0.9999971786530437
+        }
+      },
+      "val_benign_fpr": {
+        "argmax": {
+          "all": 0.0
+        },
+        "0.001": {
+          "all": 0.0003593757930917873
+        },
+        "0.01": {
+          "all": 0.008103752846731949
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 664949,
+        "per_class": {
+          "BENIGN": {
+            "rows": 308869,
+            "false_positive_rate_weighted": 2.266315676260672e-05,
+            "false_positive_rows": 7
+          },
+          "Botnet Ares": {
+            "rows": 20424,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-HOIC": {
+            "rows": 143128,
+            "recall_as_class": 0.9881854004806886,
+            "recall_as_any_attack": 0.9881854004806886,
+            "precision_weighted": 1.0,
+            "f1": 0.9940575966826559
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 259,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS GoldenEye": {
+            "rows": 2346,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Hulk": {
+            "rows": 132699,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DoS Slowloris": {
+            "rows": 1088,
+            "recall_as_class": 0.9990808823529411,
+            "recall_as_any_attack": 0.9990808823529411,
+            "precision_weighted": 1.0,
+            "f1": 0.9995402298850574
+          },
+          "Infiltration - Communication Victim Attacker": {
+            "rows": 31,
+            "recall_as_class": 0.8709677419354839,
+            "recall_as_any_attack": 0.8709677419354839,
+            "precision_weighted": 1.0,
+            "f1": 0.9310344827586207
+          },
+          "Infiltration - Dropbox Download": {
+            "rows": 7,
+            "recall_as_class": 0.7142857142857143,
+            "recall_as_any_attack": 0.7142857142857143,
+            "precision_weighted": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "Infiltration - NMAP Portscan": {
+            "rows": 4193,
+            "recall_as_class": 0.9997615072740281,
+            "recall_as_any_attack": 0.9997615072740281,
+            "precision_weighted": 0.9676832454634718,
+            "f1": 0.9834608658792293
+          },
+          "SSH-BruteForce": {
+            "rows": 13096,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "Web Attack": {
+            "rows": 34,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 0.9952286003145361,
+          "precision_weighted": 0.9996051120958707,
+          "false_positive_rate_weighted": 2.266315676260672e-05,
+          "missed_attack_rows": 1699,
+          "pr_auc_weighted": 0.9998773057741368
+        },
+        "binary_seen_classes": {
+          "recall": 0.9951745872964901,
+          "precision_weighted": 0.999600386908653,
+          "false_positive_rate_weighted": 2.266315676260672e-05,
+          "missed_attack_rows": 1698,
+          "pr_auc_weighted": 0.9998757964657746
+        }
+      }
+    }
+  }
+}

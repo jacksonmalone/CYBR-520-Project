@@ -7,6 +7,11 @@ Usage:
     python 08_leave_one_attack_out.py --classes "DDoS-LOIC-UDP" --trees 5 --skip-lr \
         --out-dir results/leave_one_attack_out_trial   # quick check
     python 08_leave_one_attack_out.py --summary-only   # rewrite summary.md from the JSON
+    python 08_leave_one_attack_out.py --skip-lr --save-scores \
+        --out-dir results/leave_one_attack_out_scores  # forest scores for 11_combine_detectors.py
+    python 08_leave_one_attack_out.py --data-dir data/prepared_host \
+        --primary-dir results/host_primary \
+        --out-dir results/host_leave_one_attack_out    # host-feature experiment
 
 Folds: each of the 12 attack classes is left out in turn.
 
@@ -27,6 +32,11 @@ not BENIGN), never as its own class. Two ways to flag:
                     Thresholds are chosen on validation, so these rates are not
                     final estimates.
 
+Benign false-positive rates on the fold's val rows are also reported without
+benign flows whose source IP sends attack flows that day (column
+src_sends_attacks, present only in data/prepared_host/). Thresholds always come
+from all benign val rows.
+
 Same models and settings as 03_train.py (seed 520, 100 trees). Imputation and
 scaling are refit on each fold's training rows. Recall counts rows; precision
 and false-positive rate use `weight`. test.parquet is never opened.
@@ -39,6 +49,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
+import duckdb
 import joblib
 import numpy as np
 from sklearn.impute import SimpleImputer
@@ -82,6 +93,38 @@ def flagged_at_fpr(score_val, y_val, w_val, score_rows) -> dict:
     return out
 
 
+def src_sends_attacks(path: Path):
+    """The evaluation tag in file order, or None if the file has no such column."""
+    con = duckdb.connect()
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{path}')").fetchall()]
+    if "src_sends_attacks" not in cols:
+        return None
+    out = con.execute(f"""SELECT src_sends_attacks FROM read_parquet('{path}', file_row_number = true)
+                          ORDER BY file_row_number""").fetchnumpy()["src_sends_attacks"]
+    return np.asarray(out, dtype=bool)
+
+
+def benign_fpr(names, score, y, w, tag) -> dict:
+    """Weighted benign false-positive rate on val rows: argmax and at each FPR threshold,
+    for all benign rows and for benign rows whose source sends no attack flows."""
+    benign = y == BENIGN
+    groups = {"all": benign}
+    if tag is not None:
+        groups["untagged"] = benign & ~tag
+        groups["tagged_rows"] = int((benign & tag).sum())
+    rules = {"argmax": names != BENIGN}
+    for target in FPR_TARGETS:
+        t = train.threshold_at_fpr(score, y != BENIGN, w, target)
+        rules[f"{target:g}"] = score > t
+    out = {}
+    for rule, flagged in rules.items():
+        out[rule] = {g: train.ratio(w[m & flagged].sum(), w[m].sum())
+                     for g, m in groups.items() if g != "tagged_rows"}
+    if tag is not None:
+        out["tagged_benign_rows"] = groups["tagged_rows"]
+    return out
+
+
 def left_out_detail(names, p_benign, score_val, y_val, w_val) -> dict:
     flagged = names != BENIGN
     return {
@@ -93,6 +136,7 @@ def left_out_detail(names, p_benign, score_val, y_val, w_val) -> dict:
 
 
 def run(args) -> None:
+    PRIMARY, DATA = args.primary_dir, args.data_dir
     settings = json.loads((PRIMARY / "settings.json").read_text())
     attacks = [c for c in settings["classes"] if c != BENIGN]
     unknown = set(args.classes or []) - set(attacks)
@@ -106,6 +150,7 @@ def run(args) -> None:
     assert data.features == settings["features"]
     X_tr, y_tr, _ = data.load("train")
     X_va, y_va, w_va = data.load("val")
+    tag_va = src_sends_attacks(data.paths["val"])
     timer.mark("load data")
 
     # Baseline: primary models on val, once.
@@ -142,6 +187,7 @@ def run(args) -> None:
         result = {"left_out": left_out, "training_rows": int(len(y_fit)),
                   "left_out_rows": {"train": int((~fit_rows).sum()), "val": int(in_val.sum())},
                   "models": {}}
+        saved = {}
         for name, model in holdout.make_models(args.trees, args.seed, args.skip_lr).items():
             linear = name == "logistic_regression"
             started = time.perf_counter()
@@ -151,6 +197,9 @@ def run(args) -> None:
             names_val, pb_val = holdout.predict(model, fold_scaler, imputer, X_va, classes)
             names_left, pb_left = holdout.predict(model, fold_scaler, imputer, X_left, classes)
             score_val = 1.0 - pb_val
+            if args.save_scores:
+                saved[f"{name}__val"] = score_val.astype(np.float64)
+                saved[f"{name}__left"] = (1.0 - pb_left).astype(np.float64)
 
             base = baseline[name]
             base_left = in_val
@@ -167,11 +216,15 @@ def run(args) -> None:
                         (base["names"][base_left] == left_out).sum(), base_left.sum()),
                 },
                 "val_rows": holdout.score_rows(y_va, names_val, pb_val, w_va, classes),
+                "val_benign_fpr": benign_fpr(names_val, score_val, y_va, w_va, tag_va),
                 "baseline_val_rows": holdout.score_rows(y_va, base["names"], base["p_benign"],
                                                         w_va, classes),
             }
             timer.mark(f"{left_out}: {name}")
         (args.out_dir / f"{slug(left_out)}.json").write_text(json.dumps(result, indent=2) + "\n")
+        if args.save_scores:
+            (args.out_dir / "scores").mkdir(exist_ok=True)
+            np.savez_compressed(args.out_dir / "scores" / f"{slug(left_out)}.npz", **saved)
         del X_fit, X_fit_imp, X_left
 
     (args.out_dir / "settings.json").write_text(json.dumps({
@@ -245,6 +298,29 @@ def write_summary(out_dir: Path) -> None:
                 f"{pct(fold['per_class'][BENIGN]['false_positive_rate_weighted'], 3)} | "
                 f"{pct(base['binary_seen_classes']['recall'])} | "
                 f"{pct(fold['binary_seen_classes']['recall'])} |")
+    tagged = [r for r in results
+              if "untagged" in next(iter(r["models"].values())).get("val_benign_fpr", {})
+              .get("argmax", {})]
+    if tagged:
+        lines += [
+            "",
+            "## Benign false-positive rate without hosts that also attack (validation rows)",
+            "",
+            "Fold models. **All**: every benign row. **Untagged**: without benign flows whose "
+            "source IP sends attack flows that day "
+            f"({next(iter(tagged[0]['models'].values()))['val_benign_fpr']['tagged_benign_rows']:,} "
+            "rows). Thresholds come from all benign rows.",
+            "",
+            "| Left-out class | Model | Argmax: all | Argmax: untagged | FPR 0.1%: all | "
+            "FPR 0.1%: untagged | FPR 1%: all | FPR 1%: untagged |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for r in tagged:
+            for name, m in r["models"].items():
+                f = m["val_benign_fpr"]
+                lines.append(f"| {r['left_out']} | {SHORT[name]} | " + " | ".join(
+                    pct(f[rule][g], 3) for rule in ("argmax", "0.001", "0.01")
+                    for g in ("all", "untagged")) + " |")
     (out_dir / "summary.md").write_text("\n".join(lines) + "\n")
     print(f"Wrote {out_dir / 'summary.md'}")
 
@@ -257,7 +333,13 @@ def main() -> None:
     parser.add_argument("--trees", type=int, default=100)
     parser.add_argument("--seed", type=int, default=520)
     parser.add_argument("--skip-lr", action="store_true")
+    parser.add_argument("--save-scores", action="store_true",
+                        help="save each model's scores (1 - P(BENIGN)) for all val rows and "
+                        "the left-out rows, in file order, to <out-dir>/scores/<class>.npz")
     parser.add_argument("--out-dir", type=Path, default=Path("results/leave_one_attack_out"))
+    parser.add_argument("--data-dir", type=Path, default=DATA)
+    parser.add_argument("--primary-dir", type=Path, default=PRIMARY,
+                        help="baseline models, trained on the same features")
     parser.add_argument("--summary-only", action="store_true",
                         help="only rewrite summary.md from the fold JSON files")
     args = parser.parse_args()

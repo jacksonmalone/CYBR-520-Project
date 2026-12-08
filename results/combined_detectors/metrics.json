@@ -1,0 +1,794 @@
+[
+  {
+    "left_out": "Botnet Ares",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.9898812142542894,
+          "host_alone": 0.00022412404851040516,
+          "combined": 0.9793722866463571,
+          "combined_caught_by_original_only": 0.9791481625978468,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0007511276925301553,
+          "thresholds": {
+            "original": 0.13,
+            "host": 0.26
+          },
+          "combined_benign_fpr": 0.0009712856551669602,
+          "combined_benign_fpr_untagged": 0.0009716316936635475
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007718475720792278,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009809979097541947,
+          "combined_benign_fpr_untagged": 0.009790802542047733
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.9921556583021358,
+          "host_alone": 0.47374013231619755,
+          "combined": 0.9921639591928214,
+          "combined_caught_by_original_only": 0.6222928720251683,
+          "combined_caught_by_host_only": 8.300890685570561e-06,
+          "per_forest_fpr_q": 0.0008126407633427315,
+          "thresholds": {
+            "original": 0.07999999999999996,
+            "host": 0.20999999999999996
+          },
+          "combined_benign_fpr": 0.0009615720202132728,
+          "combined_benign_fpr_untagged": 0.0009554370114233328
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0009629033195261851,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007103331588762609,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.06999999999999995
+          },
+          "combined_benign_fpr": 0.009049136305876587,
+          "combined_benign_fpr_untagged": 0.009029688690531602
+        }
+      }
+    },
+    "rows": 120469
+  },
+  {
+    "left_out": "DDoS-HOIC",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.9993438684450682,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0008493073426783046,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0006572354260538428,
+          "thresholds": {
+            "original": 0.15000000000000002,
+            "host": 0.35
+          },
+          "combined_benign_fpr": 0.0006054349977046129,
+          "combined_benign_fpr_untagged": 0.0006024119377438703
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.005717627702538752,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.12
+          },
+          "combined_benign_fpr": 0.009803506476314786,
+          "combined_benign_fpr_untagged": 0.009790805207186686
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0005374435501591978,
+          "thresholds": {
+            "original": 0.07999999999999996,
+            "host": 0.22999999999999998
+          },
+          "combined_benign_fpr": 0.0008029290711528605,
+          "combined_benign_fpr_untagged": 0.0007999763618994278
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007627820368961622,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009897391109701455,
+          "combined_benign_fpr_untagged": 0.009871768099517965
+        }
+      }
+    },
+    "rows": 900734
+  },
+  {
+    "left_out": "DDoS-LOIC-HTTP",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.48438697913429063,
+          "host_alone": 0.00017405358363896314,
+          "combined": 0.48451130312260415,
+          "combined_caught_by_original_only": 0.48437454673545927,
+          "combined_caught_by_host_only": 0.0001243239883135451,
+          "per_forest_fpr_q": 0.0009712840476480702,
+          "thresholds": {
+            "original": 0.12,
+            "host": 0.31000000000000005
+          },
+          "combined_benign_fpr": 0.0009259588808219307,
+          "combined_benign_fpr_untagged": 0.0009262887708159986
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007851218221907704,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.06000000000000005
+          },
+          "combined_benign_fpr": 0.009933009181585429,
+          "combined_benign_fpr_untagged": 0.009917115225436467
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.00821781562752533,
+          "host_alone": 0.0,
+          "combined": 0.00821781562752533,
+          "combined_caught_by_original_only": 0.00821781562752533,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.001,
+          "thresholds": {
+            "original": 0.07999999999999996,
+            "host": 0.28
+          },
+          "combined_benign_fpr": 0.0009065329490513992,
+          "combined_benign_fpr_untagged": 0.0009036171608102123
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.00041441329437848364,
+          "combined_caught_by_host_only": 4.144132943784837e-06,
+          "per_forest_fpr_q": 0.006922026306898096,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.08999999999999997
+          },
+          "combined_benign_fpr": 0.008871068053712284,
+          "combined_benign_fpr_untagged": 0.008858034528976317
+        }
+      }
+    },
+    "rows": 241305
+  },
+  {
+    "left_out": "DDoS-LOIC-UDP",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 1.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0007899779066416386,
+          "thresholds": {
+            "original": 0.10999999999999999,
+            "host": 0.30000000000000004
+          },
+          "combined_benign_fpr": 0.0009583357173394741,
+          "combined_benign_fpr_untagged": 0.0009586771421809611
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0019723865877712033,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007802652121390129,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.06000000000000005
+          },
+          "combined_benign_fpr": 0.009761415759247688,
+          "combined_benign_fpr_untagged": 0.00973898313904469
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.15729783037475345,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.9413214990138067,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.000958333415675578,
+          "thresholds": {
+            "original": 0.08999999999999997,
+            "host": 0.27
+          },
+          "combined_benign_fpr": 0.0009356706345082945,
+          "combined_benign_fpr_untagged": 0.0009360039844944121
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0004930966469428008,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007663435824523106,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009955671313019788,
+          "combined_benign_fpr_untagged": 0.009933307833837793
+        }
+      }
+    },
+    "rows": 2028
+  },
+  {
+    "left_out": "DoS GoldenEye",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.934391884441504,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.08380196273017973,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0005503957208255761,
+          "thresholds": {
+            "original": 0.15000000000000002,
+            "host": 0.31999999999999995
+          },
+          "combined_benign_fpr": 0.0009583349921100203,
+          "combined_benign_fpr_untagged": 0.000958676416693131
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007443285094049601,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.06000000000000005
+          },
+          "combined_benign_fpr": 0.009554207899395619,
+          "combined_benign_fpr_untagged": 0.009534940159040101
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.9999448671297828,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.00038593009152056455,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0008417793202950925,
+          "thresholds": {
+            "original": 0.09999999999999998,
+            "host": 0.21999999999999997
+          },
+          "combined_benign_fpr": 0.0008223546180294244,
+          "combined_benign_fpr_untagged": 0.000822647597086791
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.008508456346933596,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.020000000000000018
+          },
+          "combined_benign_fpr": 0.00946355241945922,
+          "combined_benign_fpr_untagged": 0.009434535884740844
+        }
+      }
+    },
+    "rows": 18138
+  },
+  {
+    "left_out": "DoS Hulk",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 2.5091206535757478e-05,
+          "per_forest_fpr_q": 0.0006151465058609598,
+          "thresholds": {
+            "original": 0.17000000000000004,
+            "host": 0.19999999999999996
+          },
+          "combined_benign_fpr": 0.0007770290138056421,
+          "combined_benign_fpr_untagged": 0.0007773058447773666
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0075954535154053905,
+          "thresholds": {
+            "original": 0.040000000000000036,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009865020240486513,
+          "combined_benign_fpr_untagged": 0.009839385631465178
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0005665839482322773,
+          "thresholds": {
+            "original": 0.08999999999999997,
+            "host": 0.21999999999999997
+          },
+          "combined_benign_fpr": 0.0009777605135037888,
+          "combined_benign_fpr_untagged": 0.0009748701014011122
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007608395352452809,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009541255775822256,
+          "combined_benign_fpr_untagged": 0.009515505819716361
+        }
+      }
+    },
+    "rows": 1394911
+  },
+  {
+    "left_out": "DoS Slowloris",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.5068980230408192,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.4931019769591808,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.001,
+          "thresholds": {
+            "original": 0.10999999999999999,
+            "host": 0.27
+          },
+          "combined_benign_fpr": 0.000958335304363329,
+          "combined_benign_fpr_untagged": 0.0009521992142828479
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0076407780826867906,
+          "thresholds": {
+            "original": 0.040000000000000036,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009359950148303826,
+          "combined_benign_fpr_untagged": 0.009337374366311607
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 1.0,
+          "host_alone": 0.6102972550135116,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.3961029725501351,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0007640780904749481,
+          "thresholds": {
+            "original": 0.06999999999999995,
+            "host": 0.26
+          },
+          "combined_benign_fpr": 0.00088710727595169,
+          "combined_benign_fpr_untagged": 0.0008874233243422422
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.007125995531576503,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.06999999999999995
+          },
+          "combined_benign_fpr": 0.00906208663817135,
+          "combined_benign_fpr_untagged": 0.009049121233458912
+        }
+      }
+    },
+    "rows": 7031
+  },
+  {
+    "left_out": "Infiltration - Communication Victim Attacker",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.19428571428571428,
+          "host_alone": 0.0,
+          "combined": 0.02857142857142857,
+          "combined_caught_by_original_only": 0.02857142857142857,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0006798988403310389,
+          "thresholds": {
+            "original": 0.13,
+            "host": 0.25
+          },
+          "combined_benign_fpr": 0.0009194835713514511,
+          "combined_benign_fpr_untagged": 0.0009198111543966392
+        },
+        "0.01": {
+          "original_alone": 0.28,
+          "host_alone": 0.7657142857142857,
+          "combined": 0.2857142857142857,
+          "combined_caught_by_original_only": 0.11428571428571428,
+          "combined_caught_by_host_only": 0.06285714285714286,
+          "per_forest_fpr_q": 0.007595453720969551,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.06000000000000005
+          },
+          "combined_benign_fpr": 0.009868256156028625,
+          "combined_benign_fpr_untagged": 0.0098458614674622
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.04,
+          "host_alone": 0.0,
+          "combined": 0.02857142857142857,
+          "combined_caught_by_original_only": 0.02857142857142857,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0005762959819712492,
+          "thresholds": {
+            "original": 0.08999999999999997,
+            "host": 0.30000000000000004
+          },
+          "combined_benign_fpr": 0.0009648095385209657,
+          "combined_benign_fpr_untagged": 0.000965153269781102
+        },
+        "0.01": {
+          "original_alone": 0.8342857142857143,
+          "host_alone": 0.8685714285714285,
+          "combined": 0.3657142857142857,
+          "combined_caught_by_original_only": 0.03428571428571429,
+          "combined_caught_by_host_only": 0.12571428571428572,
+          "per_forest_fpr_q": 0.007553360693169411,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009039424272840086,
+          "combined_benign_fpr_untagged": 0.009023211812345503
+        }
+      }
+    },
+    "rows": 175
+  },
+  {
+    "left_out": "Infiltration - Dropbox Download",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.0,
+          "host_alone": 0.0,
+          "combined": 0.0,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0005568709900929791,
+          "thresholds": {
+            "original": 0.15000000000000002,
+            "host": 0.20999999999999996
+          },
+          "combined_benign_fpr": 0.0009615724995807591,
+          "combined_benign_fpr_untagged": 0.000958676320198425
+        },
+        "0.01": {
+          "original_alone": 0.07352941176470588,
+          "host_alone": 0.19117647058823528,
+          "combined": 0.14705882352941177,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.10294117647058823,
+          "per_forest_fpr_q": 0.007339681153280183,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009693425347979383,
+          "combined_benign_fpr_untagged": 0.009667729605100765
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.04411764705882353,
+          "host_alone": 0.0,
+          "combined": 0.04411764705882353,
+          "combined_caught_by_original_only": 0.04411764705882353,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.000663710501622985,
+          "thresholds": {
+            "original": 0.07999999999999996,
+            "host": 0.24
+          },
+          "combined_benign_fpr": 0.0008968197357066413,
+          "combined_benign_fpr_untagged": 0.0008971392443407932
+        },
+        "0.01": {
+          "original_alone": 0.07352941176470588,
+          "host_alone": 0.22058823529411764,
+          "combined": 0.17647058823529413,
+          "combined_caught_by_original_only": 0.014705882352941176,
+          "combined_caught_by_host_only": 0.10294117647058823,
+          "per_forest_fpr_q": 0.0076342967994174425,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.040000000000000036
+          },
+          "combined_benign_fpr": 0.009936243774699677,
+          "combined_benign_fpr_untagged": 0.009910634474264619
+        }
+      }
+    },
+    "rows": 68
+  },
+  {
+    "left_out": "Infiltration - NMAP Portscan",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.00945949301089952,
+          "host_alone": 0.00024828065645405564,
+          "combined": 0.009608461404771954,
+          "combined_caught_by_original_only": 0.009360180748317898,
+          "combined_caught_by_host_only": 0.0001489683938724334,
+          "per_forest_fpr_q": 0.001,
+          "thresholds": {
+            "original": 0.12,
+            "host": 0.21999999999999997
+          },
+          "combined_benign_fpr": 0.0006345724445677029,
+          "combined_benign_fpr_untagged": 0.0006315597653618424
+        },
+        "0.01": {
+          "original_alone": 0.08525957742632272,
+          "host_alone": 0.6022543883606029,
+          "combined": 0.22327879434913225,
+          "combined_caught_by_original_only": 0.04009732601732999,
+          "combined_caught_by_host_only": 0.13801921692280955,
+          "per_forest_fpr_q": 0.009178639496547576,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.020000000000000018
+          },
+          "combined_benign_fpr": 0.00990386596094253,
+          "combined_benign_fpr_untagged": 0.009881484210054957
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.06802889986841125,
+          "host_alone": 0.0008441542319437892,
+          "combined": 0.06802889986841125,
+          "combined_caught_by_original_only": 0.06718474563646747,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.001,
+          "thresholds": {
+            "original": 0.040000000000000036,
+            "host": 0.21999999999999997
+          },
+          "combined_benign_fpr": 0.000802928930287104,
+          "combined_benign_fpr_untagged": 0.0007967374738087364
+        },
+        "0.01": {
+          "original_alone": 0.16624872756163567,
+          "host_alone": 0.7381880477691983,
+          "combined": 0.3352781984755568,
+          "combined_caught_by_original_only": 0.022990788787645555,
+          "combined_caught_by_host_only": 0.2287657968567669,
+          "per_forest_fpr_q": 0.00810375284669495,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.020000000000000018
+          },
+          "combined_benign_fpr": 0.008524639713123523,
+          "combined_benign_fpr_untagged": 0.008511482890151072
+        }
+      }
+    },
+    "rows": 40277
+  },
+  {
+    "left_out": "SSH-BruteForce",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 1.265278234683807e-05,
+          "host_alone": 0.9340157400612394,
+          "combined": 0.8246957005845585,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.8246957005845585,
+          "per_forest_fpr_q": 0.0006086712800452477,
+          "thresholds": {
+            "original": 0.15000000000000002,
+            "host": 0.30000000000000004
+          },
+          "combined_benign_fpr": 0.0005536326066525005,
+          "combined_benign_fpr_untagged": 0.0005505910911308998
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 0.999924083305919,
+          "combined_caught_by_original_only": 0.00010122225877470456,
+          "combined_caught_by_host_only": 0.02156034111901207,
+          "per_forest_fpr_q": 0.00791920851424695,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.050000000000000044
+          },
+          "combined_benign_fpr": 0.009971861979413021,
+          "combined_benign_fpr_untagged": 0.009943026662659456
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.010577726041956627,
+          "host_alone": 0.9972543462307362,
+          "combined": 0.9965204848546195,
+          "combined_caught_by_original_only": 2.530556469367614e-05,
+          "combined_caught_by_host_only": 0.9859427588126629,
+          "per_forest_fpr_q": 0.0009550957993577241,
+          "thresholds": {
+            "original": 0.08999999999999997,
+            "host": 0.25
+          },
+          "combined_benign_fpr": 0.000942146568296892,
+          "combined_benign_fpr_untagged": 0.0009424822254543142
+        },
+        "0.01": {
+          "original_alone": 1.0,
+          "host_alone": 1.0,
+          "combined": 1.0,
+          "combined_caught_by_original_only": 5.061112938735228e-05,
+          "combined_caught_by_host_only": 0.008755725384011944,
+          "per_forest_fpr_q": 0.008217071785625632,
+          "thresholds": {
+            "original": 0.020000000000000018,
+            "host": 0.020000000000000018
+          },
+          "combined_benign_fpr": 0.009560680624496987,
+          "combined_benign_fpr_untagged": 0.009528459925899756
+        }
+      }
+    },
+    "rows": 79034
+  },
+  {
+    "left_out": "Web Attack",
+    "forests": {
+      "random_forest_balanced": {
+        "0.001": {
+          "original_alone": 0.0847457627118644,
+          "host_alone": 0.0,
+          "combined": 0.0847457627118644,
+          "combined_caught_by_original_only": 0.0847457627118644,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0006863740776736184,
+          "thresholds": {
+            "original": 0.13,
+            "host": 0.29000000000000004
+          },
+          "combined_benign_fpr": 0.0006734251306988427,
+          "combined_benign_fpr_untagged": 0.0006736650508691359
+        },
+        "0.01": {
+          "original_alone": 0.1059322033898305,
+          "host_alone": 0.9745762711864406,
+          "combined": 0.5127118644067796,
+          "combined_caught_by_original_only": 0.0,
+          "combined_caught_by_host_only": 0.4067796610169492,
+          "per_forest_fpr_q": 0.00848903012511263,
+          "thresholds": {
+            "original": 0.030000000000000027,
+            "host": 0.040000000000000036
+          },
+          "combined_benign_fpr": 0.009936248819524124,
+          "combined_benign_fpr_untagged": 0.009900923218086112
+        }
+      },
+      "random_forest_unweighted": {
+        "0.001": {
+          "original_alone": 0.1016949152542373,
+          "host_alone": 0.0,
+          "combined": 0.1016949152542373,
+          "combined_caught_by_original_only": 0.1016949152542373,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.0006572354227224846,
+          "thresholds": {
+            "original": 0.07999999999999996,
+            "host": 0.26
+          },
+          "combined_benign_fpr": 0.000955096648502756,
+          "combined_benign_fpr_untagged": 0.0009554369193660034
+        },
+        "0.01": {
+          "original_alone": 0.9576271186440678,
+          "host_alone": 0.9745762711864406,
+          "combined": 0.9576271186440678,
+          "combined_caught_by_original_only": 0.01694915254237288,
+          "combined_caught_by_host_only": 0.0,
+          "per_forest_fpr_q": 0.008136127121103886,
+          "thresholds": {
+            "original": 0.010000000000000009,
+            "host": 0.030000000000000027
+          },
+          "combined_benign_fpr": 0.009936246123094697,
+          "combined_benign_fpr_untagged": 0.009904159160542998
+        }
+      }
+    },
+    "rows": 236
+  }
+]

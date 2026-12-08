@@ -1,0 +1,75 @@
+[load data] 6.1 s, peak memory 2.74 GB
+[baseline predictions] 1.5 s, peak memory 4.25 GB
+
+===== left-out class Botnet Ares =====
+training rows 3,807,640; left-out rows 120,469 (100,045 train, 20,424 val)
+[Botnet Ares: prepare] 31.0 s, peak memory 11.71 GB
+[Botnet Ares: random_forest_balanced] 70.3 s, peak memory 11.71 GB
+[Botnet Ares: random_forest_unweighted] 147.2 s, peak memory 11.71 GB
+
+===== left-out class DDoS-HOIC =====
+training rows 3,150,079; left-out rows 900,734 (757,606 train, 143,128 val)
+[DDoS-HOIC: prepare] 28.0 s, peak memory 11.75 GB
+[DDoS-HOIC: random_forest_balanced] 52.7 s, peak memory 11.75 GB
+[DDoS-HOIC: random_forest_unweighted] 134.3 s, peak memory 11.75 GB
+
+===== left-out class DDoS-LOIC-HTTP =====
+training rows 3,705,155; left-out rows 241,305 (202,530 train, 38,775 val)
+[DDoS-LOIC-HTTP: prepare] 34.7 s, peak memory 11.75 GB
+[DDoS-LOIC-HTTP: random_forest_balanced] 63.1 s, peak memory 11.75 GB
+[DDoS-LOIC-HTTP: random_forest_unweighted] 147.1 s, peak memory 11.75 GB
+
+===== left-out class DDoS-LOIC-UDP =====
+training rows 3,905,916; left-out rows 2,028 (1,769 train, 259 val)
+[DDoS-LOIC-UDP: prepare] 35.7 s, peak memory 11.84 GB
+[DDoS-LOIC-UDP: random_forest_balanced] 67.3 s, peak memory 11.84 GB
+[DDoS-LOIC-UDP: random_forest_unweighted] 149.1 s, peak memory 11.84 GB
+
+===== left-out class DoS GoldenEye =====
+training rows 3,891,893; left-out rows 18,138 (15,792 train, 2,346 val)
+[DoS GoldenEye: prepare] 34.1 s, peak memory 11.84 GB
+[DoS GoldenEye: random_forest_balanced] 72.6 s, peak memory 11.84 GB
+[DoS GoldenEye: random_forest_unweighted] 147.5 s, peak memory 11.84 GB
+
+===== left-out class DoS Hulk =====
+training rows 2,645,473; left-out rows 1,394,911 (1,262,212 train, 132,699 val)
+[DoS Hulk: prepare] 23.0 s, peak memory 11.84 GB
+[DoS Hulk: random_forest_balanced] 43.1 s, peak memory 11.84 GB
+[DoS Hulk: random_forest_unweighted] 125.2 s, peak memory 11.84 GB
+
+===== left-out class DoS Slowloris =====
+training rows 3,901,742; left-out rows 7,031 (5,943 train, 1,088 val)
+[DoS Slowloris: prepare] 36.6 s, peak memory 11.97 GB
+[DoS Slowloris: random_forest_balanced] 73.0 s, peak memory 11.97 GB
+[DoS Slowloris: random_forest_unweighted] 147.8 s, peak memory 11.97 GB
+
+===== left-out class Infiltration - Communication Victim Attacker =====
+training rows 3,907,541; left-out rows 175 (144 train, 31 val)
+[Infiltration - Communication Victim Attacker: prepare] 36.1 s, peak memory 11.97 GB
+[Infiltration - Communication Victim Attacker: random_forest_balanced] 73.5 s, peak memory 11.97 GB
+[Infiltration - Communication Victim Attacker: random_forest_unweighted] 144.7 s, peak memory 11.97 GB
+
+===== left-out class Infiltration - Dropbox Download =====
+training rows 3,907,624; left-out rows 68 (61 train, 7 val)
+[Infiltration - Dropbox Download: prepare] 35.7 s, peak memory 12.26 GB
+[Infiltration - Dropbox Download: random_forest_balanced] 70.5 s, peak memory 12.26 GB
+[Infiltration - Dropbox Download: random_forest_unweighted] 136.8 s, peak memory 12.26 GB
+
+===== left-out class Infiltration - NMAP Portscan =====
+training rows 3,871,601; left-out rows 40,277 (36,084 train, 4,193 val)
+[Infiltration - NMAP Portscan: prepare] 33.8 s, peak memory 12.26 GB
+[Infiltration - NMAP Portscan: random_forest_balanced] 66.9 s, peak memory 12.26 GB
+[Infiltration - NMAP Portscan: random_forest_unweighted] 124.3 s, peak memory 12.26 GB
+
+===== left-out class SSH-BruteForce =====
+training rows 3,841,747; left-out rows 79,034 (65,938 train, 13,096 val)
+[SSH-BruteForce: prepare] 34.1 s, peak memory 12.26 GB
+[SSH-BruteForce: random_forest_balanced] 70.1 s, peak memory 12.26 GB
+[SSH-BruteForce: random_forest_unweighted] 151.3 s, peak memory 12.26 GB
+
+===== left-out class Web Attack =====
+training rows 3,907,483; left-out rows 236 (202 train, 34 val)
+[Web Attack: prepare] 38.0 s, peak memory 12.26 GB
+[Web Attack: random_forest_balanced] 72.1 s, peak memory 12.26 GB
+[Web Attack: random_forest_unweighted] 143.1 s, peak memory 12.26 GB
+Wrote results/leave_one_attack_out_scores/summary.md

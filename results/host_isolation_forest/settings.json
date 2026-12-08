@@ -1,0 +1,51 @@
+{
+  "model": "IsolationForest",
+  "trees": 100,
+  "max_samples": "auto",
+  "max_features": 1.0,
+  "bootstrap": false,
+  "seed": 520,
+  "transform": "none",
+  "feature_set": "compact",
+  "features": [
+    "src_flows_60s",
+    "src_unique_dst_ip_60s",
+    "src_unique_dst_port_60s",
+    "src_rst_syn_ratio_60s",
+    "src_pcr_60s",
+    "pair_flows_60s",
+    "pair_fwd_bytes_std_60s",
+    "dst_unique_src_60s",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets",
+    "SYN Flag Count",
+    "RST Flag Count"
+  ],
+  "loao_dir": "results/host_leave_one_attack_out",
+  "fit_on": "BENIGN rows of train.parquet, unweighted",
+  "imputation": "median, fit on the benign training rows",
+  "fpr_targets": [
+    0.001,
+    0.01
+  ],
+  "data_dir": "data/prepared_host",
+  "splits_loaded": [
+    "train",
+    "val"
+  ],
+  "runtimes": {
+    "load data": {
+      "seconds": 1.0,
+      "peak_memory_gb_so_far": 1.04
+    },
+    "fit": {
+      "seconds": 1.7,
+      "peak_memory_gb_so_far": 1.97
+    },
+    "score": {
+      "seconds": 2.8,
+      "peak_memory_gb_so_far": 2.25
+    }
+  }
+}

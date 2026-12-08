@@ -1,0 +1,87 @@
+[load data] 6.4 s, peak memory 3.0 GB
+[baseline predictions] 1.9 s, peak memory 4.79 GB
+
+===== left-out class Botnet Ares =====
+training rows 3,807,640; left-out rows 120,469 (100,045 train, 20,424 val)
+[Botnet Ares: prepare] 38.3 s, peak memory 11.1 GB
+[Botnet Ares: logistic_regression] 66.2 s, peak memory 11.1 GB
+[Botnet Ares: random_forest_balanced] 63.9 s, peak memory 11.1 GB
+[Botnet Ares: random_forest_unweighted] 156.7 s, peak memory 11.1 GB
+
+===== left-out class DDoS-HOIC =====
+training rows 3,150,079; left-out rows 900,734 (757,606 train, 143,128 val)
+[DDoS-HOIC: prepare] 31.2 s, peak memory 11.99 GB
+[DDoS-HOIC: logistic_regression] 55.8 s, peak memory 11.99 GB
+[DDoS-HOIC: random_forest_balanced] 49.0 s, peak memory 11.99 GB
+[DDoS-HOIC: random_forest_unweighted] 137.7 s, peak memory 11.99 GB
+
+===== left-out class DDoS-LOIC-HTTP =====
+training rows 3,705,155; left-out rows 241,305 (202,530 train, 38,775 val)
+[DDoS-LOIC-HTTP: prepare] 37.9 s, peak memory 11.99 GB
+[DDoS-LOIC-HTTP: logistic_regression] 71.0 s, peak memory 11.99 GB
+[DDoS-LOIC-HTTP: random_forest_balanced] 58.0 s, peak memory 11.99 GB
+[DDoS-LOIC-HTTP: random_forest_unweighted] 150.2 s, peak memory 11.99 GB
+
+===== left-out class DDoS-LOIC-UDP =====
+training rows 3,905,916; left-out rows 2,028 (1,769 train, 259 val)
+[DDoS-LOIC-UDP: prepare] 44.8 s, peak memory 12.22 GB
+[DDoS-LOIC-UDP: logistic_regression] 79.5 s, peak memory 12.22 GB
+[DDoS-LOIC-UDP: random_forest_balanced] 60.5 s, peak memory 12.22 GB
+[DDoS-LOIC-UDP: random_forest_unweighted] 154.6 s, peak memory 12.22 GB
+
+===== left-out class DoS GoldenEye =====
+training rows 3,891,893; left-out rows 18,138 (15,792 train, 2,346 val)
+[DoS GoldenEye: prepare] 39.2 s, peak memory 12.22 GB
+[DoS GoldenEye: logistic_regression] 74.2 s, peak memory 12.22 GB
+[DoS GoldenEye: random_forest_balanced] 66.9 s, peak memory 12.22 GB
+[DoS GoldenEye: random_forest_unweighted] 146.9 s, peak memory 12.22 GB
+
+===== left-out class DoS Hulk =====
+training rows 2,645,473; left-out rows 1,394,911 (1,262,212 train, 132,699 val)
+[DoS Hulk: prepare] 25.7 s, peak memory 12.22 GB
+[DoS Hulk: logistic_regression] 40.9 s, peak memory 12.22 GB
+[DoS Hulk: random_forest_balanced] 43.1 s, peak memory 12.22 GB
+[DoS Hulk: random_forest_unweighted] 134.0 s, peak memory 12.22 GB
+
+===== left-out class DoS Slowloris =====
+training rows 3,901,742; left-out rows 7,031 (5,943 train, 1,088 val)
+[DoS Slowloris: prepare] 44.3 s, peak memory 12.22 GB
+[DoS Slowloris: logistic_regression] 80.1 s, peak memory 12.22 GB
+[DoS Slowloris: random_forest_balanced] 67.6 s, peak memory 12.22 GB
+[DoS Slowloris: random_forest_unweighted] 148.3 s, peak memory 12.22 GB
+
+===== left-out class Infiltration - Communication Victim Attacker =====
+training rows 3,907,541; left-out rows 175 (144 train, 31 val)
+[Infiltration - Communication Victim Attacker: prepare] 45.4 s, peak memory 12.22 GB
+[Infiltration - Communication Victim Attacker: logistic_regression] 73.5 s, peak memory 12.22 GB
+[Infiltration - Communication Victim Attacker: random_forest_balanced] 68.5 s, peak memory 12.22 GB
+[Infiltration - Communication Victim Attacker: random_forest_unweighted] 145.6 s, peak memory 12.22 GB
+
+===== left-out class Infiltration - Dropbox Download =====
+training rows 3,907,624; left-out rows 68 (61 train, 7 val)
+[Infiltration - Dropbox Download: prepare] 44.7 s, peak memory 12.22 GB
+[Infiltration - Dropbox Download: logistic_regression] 39.5 s, peak memory 12.22 GB
+[Infiltration - Dropbox Download: random_forest_balanced] 68.0 s, peak memory 12.22 GB
+[Infiltration - Dropbox Download: random_forest_unweighted] 135.7 s, peak memory 12.22 GB
+
+===== left-out class Infiltration - NMAP Portscan =====
+training rows 3,871,601; left-out rows 40,277 (36,084 train, 4,193 val)
+[Infiltration - NMAP Portscan: prepare] 40.0 s, peak memory 12.22 GB
+[Infiltration - NMAP Portscan: logistic_regression] 72.7 s, peak memory 12.22 GB
+[Infiltration - NMAP Portscan: random_forest_balanced] 61.5 s, peak memory 12.22 GB
+[Infiltration - NMAP Portscan: random_forest_unweighted] 131.1 s, peak memory 12.22 GB
+
+===== left-out class SSH-BruteForce =====
+training rows 3,841,747; left-out rows 79,034 (65,938 train, 13,096 val)
+[SSH-BruteForce: prepare] 38.1 s, peak memory 12.22 GB
+[SSH-BruteForce: logistic_regression] 55.8 s, peak memory 12.22 GB
+[SSH-BruteForce: random_forest_balanced] 69.3 s, peak memory 12.22 GB
+[SSH-BruteForce: random_forest_unweighted] 146.6 s, peak memory 12.22 GB
+
+===== left-out class Web Attack =====
+training rows 3,907,483; left-out rows 236 (202 train, 34 val)
+[Web Attack: prepare] 42.3 s, peak memory 12.22 GB
+[Web Attack: logistic_regression] 70.3 s, peak memory 12.22 GB
+[Web Attack: random_forest_balanced] 68.1 s, peak memory 12.22 GB
+[Web Attack: random_forest_unweighted] 146.7 s, peak memory 12.22 GB
+Wrote results/host_leave_one_attack_out/summary.md

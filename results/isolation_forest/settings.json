@@ -1,0 +1,34 @@
+{
+  "model": "IsolationForest",
+  "trees": 100,
+  "max_samples": "auto",
+  "max_features": 1.0,
+  "bootstrap": false,
+  "seed": 520,
+  "transform": "none",
+  "fit_on": "BENIGN rows of train.parquet, unweighted",
+  "imputation": "median, fit on the benign training rows",
+  "fpr_targets": [
+    0.001,
+    0.01
+  ],
+  "data_dir": "data/prepared",
+  "splits_loaded": [
+    "train",
+    "val"
+  ],
+  "runtimes": {
+    "load data": {
+      "seconds": 6.0,
+      "peak_memory_gb_so_far": 2.74
+    },
+    "fit": {
+      "seconds": 12.3,
+      "peak_memory_gb_so_far": 6.41
+    },
+    "score": {
+      "seconds": 4.3,
+      "peak_memory_gb_so_far": 7.54
+    }
+  }
+}
