@@ -19,7 +19,7 @@ python tests/test_train.py                                        # metric-code 
 ## Experiments
 
 Every script below except 12 opens only `train.parquet` and `val.parquet`.
-`12_evaluate_test.py` (and `10_host_features.py --splits test`) open `test.parquet`, once, after the freeze. Scripts 03, 06, 08, 09, 10 and 12 list their options with `--help`.
+`12_evaluate_test.py` (and `10_host_features.py --splits test`) open `test.parquet`, once, after the freeze. Scripts 03, 06, 08, 09, 10, 12 and 13 list their options with `--help`.
 
 | Script | What it does | Output |
 |---|---|---|
@@ -34,6 +34,7 @@ Every script below except 12 opens only `train.parquet` and `val.parquet`.
 | `10_host_features.py` | Builds the 8 per-host 60-second window features from all raw flows and adds them to the prepared rows (train and validation by default; `--splits test` only at the freeze). Tests: `tests/test_host_features.py`. | `data/prepared_host/` |
 | `11_combine_detectors.py` | Combines the original-feature and host-feature forests of each leave-one-attack-out fold (flag if either forest flags), using scores saved by `08 --save-scores`. Tests: `tests/test_combine.py`. | `results/combined_detectors/` |
 | `12_evaluate_test.py` | `--freeze` fixes the test-set detectors and their validation thresholds before the host test split exists; without options it runs the single test-set evaluation (refuses to run twice). The only script that opens `test.parquet`. | `results/test_evaluation/` |
+| `13_feature_checks.py` | Identifier-shortcut checks (which raw columns are not inputs; forests trained on Dst Port and TCP initial window sizes only), precision and recall at every threshold, and the top features by permutation and impurity importance. Reads test numbers from `results/test_evaluation/metrics.json` without reopening the test set. | `results/feature_checks/` |
 
 ```bash
 python 03_train.py --sample-frac 0.05                             # quick trial
@@ -62,6 +63,7 @@ python 11_combine_detectors.py
 python 12_evaluate_test.py --freeze
 python 10_host_features.py --splits test
 python 12_evaluate_test.py
+python 13_feature_checks.py
 ```
 
 Scripts 05, 06 and 08 compare against the models in `results/primary/models/`,

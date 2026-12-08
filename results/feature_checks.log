@@ -1,0 +1,11 @@
+Dst Port only: macro-F1 0.280
+Protocol + Dst Port: macro-F1 0.356
+Init window sizes only: macro-F1 0.471
+Dst Port + init window sizes: macro-F1 0.683
+original logistic_regression: top ['Fwd Seg Size Min', 'Dst Port', 'Fwd IAT Std', 'FWD Init Win Bytes', 'Bwd IAT Total']
+original random_forest_balanced: top ['Dst Port', 'FWD Init Win Bytes', 'Fwd Seg Size Min', 'Down/Up Ratio', 'Total TCP Flow Time']
+original random_forest_unweighted: top ['Dst Port', 'FWD Init Win Bytes', 'PSH Flag Count', 'Fwd PSH Flags', 'Flow Bytes/s']
+host logistic_regression: top ['Fwd Seg Size Min', 'src_unique_dst_port_60s', 'FWD Init Win Bytes', 'src_pcr_60s', 'Fwd IAT Mean']
+host random_forest_balanced: top ['src_unique_dst_port_60s', 'Dst Port', 'FWD Init Win Bytes', 'dst_unique_src_60s', 'Fwd PSH Flags']
+host random_forest_unweighted: top ['Fwd Act Data Pkts', 'Fwd Seg Size Min', 'Total TCP Flow Time', 'FWD Init Win Bytes', 'Dst Port']
+Wrote results/feature_checks/summary.md

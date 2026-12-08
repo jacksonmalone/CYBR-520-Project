@@ -1,0 +1,1152 @@
+{
+  "identifiers": {
+    "original": {
+      "features": 83,
+      "identifier_like_features": [],
+      "port_features": [
+        "Dst Port"
+      ]
+    },
+    "host": {
+      "features": 91,
+      "identifier_like_features": [],
+      "port_features": [
+        "Dst Port",
+        "src_unique_dst_port_60s"
+      ]
+    },
+    "raw_columns_not_features": [
+      "id",
+      "Flow ID",
+      "Src IP",
+      "Src Port",
+      "Dst IP",
+      "Timestamp",
+      "Label",
+      "Attempted Category"
+    ],
+    "prepared_columns_not_features": [
+      "day",
+      "id",
+      "Timestamp",
+      "attack_window",
+      "Label",
+      "is_attack",
+      "weight"
+    ]
+  },
+  "thresholds": {
+    "original__logistic_regression": {
+      "argmax": {
+        "val": {
+          "precision": 0.4024704318963083,
+          "recall": 0.9995703212761178,
+          "fpr": 0.08554427817552888
+        },
+        "test": {
+          "precision": 0.421905742328034,
+          "recall": 0.9989061223576281,
+          "fpr": 0.07916195991563148
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.999958530836011,
+        "val": {
+          "precision": 0.9810971243837371,
+          "recall": 0.8978600314536059,
+          "fpr": 0.0009971872232701284
+        },
+        "test": {
+          "precision": 0.9653712770154237,
+          "recall": 0.8953374514609281,
+          "fpr": 0.0018575371079969697
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.9715251550078392,
+        "val": {
+          "precision": 0.8520734237319099,
+          "recall": 0.9990367333183554,
+          "fpr": 0.009997762947098275
+        },
+        "test": {
+          "precision": 0.8420130730602025,
+          "recall": 0.9974933136379405,
+          "fpr": 0.010824826753671633
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.2093400655709721,
+          "recall": 0.9997669063131881,
+          "fpr": 0.21766486180344663
+        },
+        "0.1": {
+          "precision": 0.26932105418984625,
+          "recall": 0.9997303976634464,
+          "fpr": 0.15634765704560727
+        },
+        "0.3": {
+          "precision": 0.3170063499948287,
+          "recall": 0.9996938890137048,
+          "fpr": 0.12415606335440758
+        },
+        "0.5": {
+          "precision": 0.38832288404200177,
+          "recall": 0.9995703212761178,
+          "fpr": 0.09076006403357095
+        },
+        "0.7": {
+          "precision": 0.5482439189845472,
+          "recall": 0.9994607953268928,
+          "fpr": 0.04747315983307007
+        },
+        "0.9": {
+          "precision": 0.6911419555646836,
+          "recall": 0.9991911929903392,
+          "fpr": 0.025739046211122635
+        },
+        "0.99": {
+          "precision": 0.8913749089381428,
+          "recall": 0.9959980903167828,
+          "fpr": 0.0069964936848397035
+        }
+      }
+    },
+    "original__random_forest_balanced": {
+      "argmax": {
+        "val": {
+          "precision": 0.9993232362520096,
+          "recall": 0.9952286003145361,
+          "fpr": 3.885135244489326e-05
+        },
+        "test": {
+          "precision": 0.9996613658856207,
+          "recall": 0.991039155783843,
+          "fpr": 1.941678209900752e-05
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.08999999999999997,
+        "val": {
+          "precision": 0.9831035422139239,
+          "recall": 0.9999971916423276,
+          "fpr": 0.000990711899478592
+        },
+        "test": {
+          "precision": 0.9660400005564055,
+          "recall": 0.9995467821532883,
+          "fpr": 0.0020322837020589892
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.020000000000000018,
+        "val": {
+          "precision": 0.878907935783557,
+          "recall": 0.9999971916423276,
+          "fpr": 0.007941879061710264
+        },
+        "test": {
+          "precision": 0.9070257704304101,
+          "recall": 0.9999972023589709,
+          "fpr": 0.005928575990234939
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.9051362672502226,
+          "recall": 0.9999971916423276,
+          "fpr": 0.006041394772770683
+        },
+        "0.1": {
+          "precision": 0.9855524142795261,
+          "recall": 0.9999971916423276,
+          "fpr": 0.000845019101851613
+        },
+        "0.3": {
+          "precision": 0.9973671191451978,
+          "recall": 0.9999887665693102,
+          "fpr": 0.00015216804945859255
+        },
+        "0.5": {
+          "precision": 0.9992115592062245,
+          "recall": 0.9965260615592002,
+          "fpr": 4.532653184959168e-05
+        },
+        "0.7": {
+          "precision": 0.9997699072058018,
+          "recall": 0.9761795102224219,
+          "fpr": 1.295044934820028e-05
+        },
+        "0.9": {
+          "precision": 0.9998838636589766,
+          "recall": 0.9671309818018423,
+          "fpr": 6.475242949997504e-06
+        },
+        "0.99": {
+          "precision": 0.9998815613656489,
+          "recall": 0.9483290271849023,
+          "fpr": 6.475242949997504e-06
+        }
+      }
+    },
+    "original__random_forest_unweighted": {
+      "argmax": {
+        "val": {
+          "precision": 0.9996051120958707,
+          "recall": 0.9952286003145361,
+          "fpr": 2.266315676260672e-05
+        },
+        "test": {
+          "precision": 0.9997176039131463,
+          "recall": 0.9903873054240664,
+          "fpr": 1.618061572244954e-05
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.06000000000000005,
+        "val": {
+          "precision": 0.9868634750416053,
+          "recall": 0.9999971916423276,
+          "fpr": 0.0007673162442333227
+        },
+        "test": {
+          "precision": 0.9603444801737356,
+          "recall": 0.9999916070769127,
+          "fpr": 0.002388259982614232
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.010000000000000009,
+        "val": {
+          "precision": 0.8927013005957843,
+          "recall": 0.9999971916423276,
+          "fpr": 0.006928500664160551
+        },
+        "test": {
+          "precision": 0.9120243563479851,
+          "recall": 0.9999944047179419,
+          "fpr": 0.005579075392506825
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.9549460796949951,
+          "recall": 0.9999971916423276,
+          "fpr": 0.0027195979740059035
+        },
+        "0.1": {
+          "precision": 0.9928620248711996,
+          "recall": 0.9999943832846552,
+          "fpr": 0.0004144153976665763
+        },
+        "0.3": {
+          "precision": 0.9986538234212748,
+          "recall": 0.9999887665693102,
+          "fpr": 7.770238957887557e-05
+        },
+        "0.5": {
+          "precision": 0.9994935727570959,
+          "recall": 0.9976437879128286,
+          "fpr": 2.9138336167305155e-05
+        },
+        "0.7": {
+          "precision": 0.99988589355934,
+          "recall": 0.9843377892608403,
+          "fpr": 6.475242949997504e-06
+        },
+        "0.9": {
+          "precision": 0.9998839159011355,
+          "recall": 0.9675662772410695,
+          "fpr": 6.475242949997504e-06
+        },
+        "0.99": {
+          "precision": 0.999881609742432,
+          "recall": 0.948716580543698,
+          "fpr": 6.475242949997504e-06
+        }
+      }
+    },
+    "host__logistic_regression": {
+      "argmax": {
+        "val": {
+          "precision": 0.7936892055455378,
+          "recall": 0.9997725230285329,
+          "fpr": 0.014980450252221422
+        },
+        "test": {
+          "precision": 0.7901042488483488,
+          "recall": 0.9991746958964202,
+          "fpr": 0.015352154103155012
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.9991852300590836,
+        "val": {
+          "precision": 0.9829808452768881,
+          "recall": 0.9991518759829252,
+          "fpr": 0.000997187054524464
+        },
+        "test": {
+          "precision": 0.9674997272239748,
+          "recall": 0.9893885475766834,
+          "fpr": 0.0019222580034682435
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.7128002643585205,
+        "val": {
+          "precision": 0.8521637625651222,
+          "recall": 0.9997528645248259,
+          "fpr": 0.009997759559034883
+        },
+        "test": {
+          "precision": 0.8427455716979781,
+          "recall": 0.9991131477937802,
+          "fpr": 0.010782754640226024
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.5726539059803054,
+          "recall": 0.9998034149629297,
+          "fpr": 0.04300850233793436
+        },
+        "0.1": {
+          "precision": 0.6274569429064921,
+          "recall": 0.9998034149629297,
+          "fpr": 0.034218372757746425
+        },
+        "0.3": {
+          "precision": 0.7315560585576267,
+          "recall": 0.9998006066052573,
+          "fpr": 0.02114811111485792
+        },
+        "0.5": {
+          "precision": 0.7929114052529938,
+          "recall": 0.9997725230285329,
+          "fpr": 0.015051677531015668
+        },
+        "0.7": {
+          "precision": 0.8484673519408402,
+          "recall": 0.9997528645248259,
+          "fpr": 0.010292382704048078
+        },
+        "0.9": {
+          "precision": 0.9081593944255211,
+          "recall": 0.999707930802067,
+          "fpr": 0.0058277107570033895
+        },
+        "0.99": {
+          "precision": 0.9639827368078917,
+          "recall": 0.9996629970793081,
+          "fpr": 0.0021530160235334827
+        }
+      }
+    },
+    "host__random_forest_balanced": {
+      "argmax": {
+        "val": {
+          "precision": 0.9998311200811649,
+          "recall": 0.9975567288249831,
+          "fpr": 9.71272642085856e-06
+        },
+        "test": {
+          "precision": 1.0,
+          "recall": 0.9949586508655901,
+          "fpr": 0.0
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.31999999999999995,
+        "val": {
+          "precision": 0.9867539355247507,
+          "recall": 0.9999831498539654,
+          "fpr": 0.0007737895704360566
+        },
+        "test": {
+          "precision": 0.994542255257791,
+          "recall": 0.9991998746656819,
+          "fpr": 0.0003171399804240705
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.030000000000000027,
+        "val": {
+          "precision": 0.8662082348248561,
+          "recall": 0.9999971916423276,
+          "fpr": 0.008903444341423762
+        },
+        "test": {
+          "precision": 0.9276941058812892,
+          "recall": 0.9999972023589709,
+          "fpr": 0.004507921373871922
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.8741183120062411,
+          "recall": 0.9999971916423276,
+          "fpr": 0.008301246537840508
+        },
+        "0.1": {
+          "precision": 0.8983313546330196,
+          "recall": 0.9999943832846552,
+          "fpr": 0.00652379389239564
+        },
+        "0.3": {
+          "precision": 0.9750811135471689,
+          "recall": 0.9999915749269827,
+          "fpr": 0.001473114213442744
+        },
+        "0.5": {
+          "precision": 0.9998313716448454,
+          "recall": 0.9990451583913728,
+          "fpr": 9.71272642085856e-06
+        },
+        "0.7": {
+          "precision": 1.0,
+          "recall": 0.9749691080656032,
+          "fpr": 0.0
+        },
+        "0.9": {
+          "precision": 1.0,
+          "recall": 0.9666676027858908,
+          "fpr": 0.0
+        },
+        "0.99": {
+          "precision": 1.0,
+          "recall": 0.9217956638957537,
+          "fpr": 0.0
+        }
+      }
+    },
+    "host__random_forest_unweighted": {
+      "argmax": {
+        "val": {
+          "precision": 1.0,
+          "recall": 0.9996405302179285,
+          "fpr": 0.0
+        },
+        "test": {
+          "precision": 1.0,
+          "recall": 0.9982262955875606,
+          "fpr": 0.0
+        }
+      },
+      "frozen 0.001": {
+        "threshold": 0.21999999999999997,
+        "val": {
+          "precision": 0.9929173974618779,
+          "recall": 0.9999915749269827,
+          "fpr": 0.0004111764984160629
+        },
+        "test": {
+          "precision": 0.9842496680863729,
+          "recall": 0.9999944047179419,
+          "fpr": 0.0009255303128879759
+        }
+      },
+      "frozen 0.01": {
+        "threshold": 0.010000000000000009,
+        "val": {
+          "precision": 0.8581090749159389,
+          "recall": 0.9999971916423276,
+          "fpr": 0.009531540508773624
+        },
+        "test": {
+          "precision": 0.905876335031357,
+          "recall": 0.9999972023589709,
+          "fpr": 0.006009486224041413
+        }
+      },
+      "sweep_val": {
+        "0.05": {
+          "precision": 0.884540873574346,
+          "recall": 0.9999971916423276,
+          "fpr": 0.007524217377052934
+        },
+        "0.1": {
+          "precision": 0.895349780166923,
+          "recall": 0.9999943832846552,
+          "fpr": 0.006737474998918459
+        },
+        "0.3": {
+          "precision": 0.9994386557299428,
+          "recall": 0.9999887665693102,
+          "fpr": 3.237579673410184e-05
+        },
+        "0.5": {
+          "precision": 1.0,
+          "recall": 0.999980341496293,
+          "fpr": 0.0
+        },
+        "0.7": {
+          "precision": 1.0,
+          "recall": 0.9976887216355875,
+          "fpr": 0.0
+        },
+        "0.9": {
+          "precision": 1.0,
+          "recall": 0.9685492024264211,
+          "fpr": 0.0
+        },
+        "0.99": {
+          "precision": 1.0,
+          "recall": 0.895318467760054,
+          "fpr": 0.0
+        }
+      }
+    },
+    "combined__random_forest_balanced": {
+      "frozen 0.001": {
+        "val": {
+          "precision": 0.9835923129487643,
+          "recall": 0.9999943832846552,
+          "fpr": 0.0009615724038879412
+        },
+        "test": {
+          "precision": 0.9754817336057898,
+          "recall": 0.9995216033840266,
+          "fpr": 0.0014530195152448247
+        }
+      },
+      "frozen 0.01": {
+        "val": {
+          "precision": 0.8538292316947003,
+          "recall": 0.9999971916423276,
+          "fpr": 0.009868257722324025
+        },
+        "test": {
+          "precision": 0.9187288147524836,
+          "recall": 0.9999972023589709,
+          "fpr": 0.005116308045306605
+        }
+      }
+    },
+    "combined__random_forest_unweighted": {
+      "frozen 0.001": {
+        "val": {
+          "precision": 0.9846803248093157,
+          "recall": 0.9999971916423276,
+          "fpr": 0.0008968199688918542
+        },
+        "test": {
+          "precision": 0.9708828226634965,
+          "recall": 0.9999972023589709,
+          "fpr": 0.0017345622208185462
+        }
+      },
+      "frozen 0.01": {
+        "val": {
+          "precision": 0.8674743788903699,
+          "recall": 0.9999971916423276,
+          "fpr": 0.008806313951624819
+        },
+        "test": {
+          "precision": 0.9252448017326158,
+          "recall": 0.9999972023589709,
+          "fpr": 0.004672961176663028
+        }
+      }
+    }
+  },
+  "suspect": {
+    "classes": [
+      "BENIGN",
+      "Botnet Ares",
+      "DDoS-HOIC",
+      "DDoS-LOIC-HTTP",
+      "DDoS-LOIC-UDP",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowloris",
+      "Infiltration - Communication Victim Attacker",
+      "Infiltration - Dropbox Download",
+      "Infiltration - NMAP Portscan",
+      "SSH-BruteForce",
+      "Web Attack"
+    ],
+    "trees": 50,
+    "subsets": {
+      "Dst Port only": {
+        "columns": [
+          "Dst Port"
+        ],
+        "macro_f1": 0.28010948711791295,
+        "binary": {
+          "precision_weighted": 0.1256388354566066,
+          "recall": 0.9994636036845652,
+          "f1": 0.22321779578407988,
+          "false_positive_rate_weighted": 0.4009462291883877,
+          "pr_auc_weighted": 0.36246999744937974,
+          "attack_rows": 356080,
+          "benign_rows": 308869,
+          "false_positive_rows": 123840,
+          "missed_attack_rows": 191
+        },
+        "f1_by_class": {
+          "BENIGN": 0.7492454809777109,
+          "Botnet Ares": 0.9901827632138722,
+          "DDoS-HOIC": 0.0,
+          "DDoS-LOIC-HTTP": 0.06978102535882048,
+          "DDoS-LOIC-UDP": 0.0,
+          "DoS GoldenEye": 0.0,
+          "DoS Hulk": 0.0,
+          "DoS Slowloris": 0.0,
+          "Infiltration - Communication Victim Attacker": 0.911764705882353,
+          "Infiltration - Dropbox Download": 8.529390425405331e-06,
+          "Infiltration - NMAP Portscan": 0.09244179245258267,
+          "SSH-BruteForce": 0.8279990352571035,
+          "Web Attack": 0.0
+        }
+      },
+      "Protocol + Dst Port": {
+        "columns": [
+          "Protocol",
+          "Dst Port"
+        ],
+        "macro_f1": 0.35615275241263517,
+        "binary": {
+          "precision_weighted": 0.1252452737840982,
+          "recall": 0.9995113457649967,
+          "f1": 0.22259761796438177,
+          "false_positive_rate_weighted": 0.4024063930438957,
+          "pr_auc_weighted": 0.36260557721736114,
+          "attack_rows": 356080,
+          "benign_rows": 308869,
+          "false_positive_rows": 124291,
+          "missed_attack_rows": 174
+        },
+        "f1_by_class": {
+          "BENIGN": 0.7481036288994513,
+          "Botnet Ares": 0.9901827632138722,
+          "DDoS-HOIC": 0.0,
+          "DDoS-LOIC-HTTP": 0.0697972918499549,
+          "DDoS-LOIC-UDP": 1.0,
+          "DoS GoldenEye": 0.0,
+          "DoS Hulk": 0.0,
+          "DoS Slowloris": 0.0,
+          "Infiltration - Communication Victim Attacker": 0.911764705882353,
+          "Infiltration - Dropbox Download": 8.539066710975378e-06,
+          "Infiltration - NMAP Portscan": 0.0821298171948105,
+          "SSH-BruteForce": 0.8279990352571035,
+          "Web Attack": 0.0
+        }
+      },
+      "Init window sizes only": {
+        "columns": [
+          "FWD Init Win Bytes",
+          "Bwd Init Win Bytes"
+        ],
+        "macro_f1": 0.47124399966006475,
+        "binary": {
+          "precision_weighted": 0.22455962258562723,
+          "recall": 0.999325994158616,
+          "f1": 0.36671444621635807,
+          "false_positive_rate_weighted": 0.19891893161000546,
+          "pr_auc_weighted": 0.9959997685268079,
+          "attack_rows": 356080,
+          "benign_rows": 308869,
+          "false_positive_rows": 61440,
+          "missed_attack_rows": 240
+        },
+        "f1_by_class": {
+          "BENIGN": 0.8895364091697481,
+          "Botnet Ares": 0.8284519029251768,
+          "DDoS-HOIC": 0.9999545840422298,
+          "DDoS-LOIC-HTTP": 0.9966842265231253,
+          "DDoS-LOIC-UDP": 0.0004418231381251548,
+          "DoS GoldenEye": 0.05690119184928874,
+          "DoS Hulk": 0.5971805971805971,
+          "DoS Slowloris": 0.3742304578048108,
+          "Infiltration - Communication Victim Attacker": 0.05188188890716426,
+          "Infiltration - Dropbox Download": 9.771567539924738e-05,
+          "Infiltration - NMAP Portscan": 0.32172737541892643,
+          "SSH-BruteForce": 1.0,
+          "Web Attack": 0.009083822946250427
+        }
+      },
+      "Dst Port + init window sizes": {
+        "columns": [
+          "Dst Port",
+          "FWD Init Win Bytes",
+          "Bwd Init Win Bytes"
+        ],
+        "macro_f1": 0.683255509456952,
+        "binary": {
+          "precision_weighted": 0.9081000246492834,
+          "recall": 0.9995506627724107,
+          "f1": 0.9516333231097299,
+          "false_positive_rate_weighted": 0.005830941861092799,
+          "pr_auc_weighted": 0.9958483989074729,
+          "attack_rows": 356080,
+          "benign_rows": 308869,
+          "false_positive_rows": 1801,
+          "missed_attack_rows": 160
+        },
+        "f1_by_class": {
+          "BENIGN": 0.9970630491944603,
+          "Botnet Ares": 1.0,
+          "DDoS-HOIC": 0.9999545840422298,
+          "DDoS-LOIC-HTTP": 0.9994844870948255,
+          "DDoS-LOIC-UDP": 0.9283175262597644,
+          "DoS GoldenEye": 0.05690119184928874,
+          "DoS Hulk": 0.5971805971805971,
+          "DoS Slowloris": 0.888707037643208,
+          "Infiltration - Communication Victim Attacker": 0.9836065573770492,
+          "Infiltration - Dropbox Download": 0.00020824033328245426,
+          "Infiltration - NMAP Portscan": 0.41898498837706255,
+          "SSH-BruteForce": 1.0,
+          "Web Attack": 0.011913363588607045
+        }
+      }
+    }
+  },
+  "top": {
+    "original__logistic_regression": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9118777075887403,
+      "permutation_top": [
+        {
+          "feature": "Fwd Seg Size Min",
+          "macro_f1_drop": 0.1980206328032837
+        },
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.1605369540567528
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "macro_f1_drop": 0.13760778222344752
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.13347995810388955
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "macro_f1_drop": 0.12491883413656582
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "macro_f1_drop": 0.12205749897237239
+        },
+        {
+          "feature": "Bwd IAT Max",
+          "macro_f1_drop": 0.12174088118483753
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "macro_f1_drop": 0.11591381296671582
+        },
+        {
+          "feature": "Idle Max",
+          "macro_f1_drop": 0.10392443899934589
+        },
+        {
+          "feature": "Fwd IAT Max",
+          "macro_f1_drop": 0.09648780043724653
+        }
+      ]
+    },
+    "original__random_forest_balanced": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9810441522013527,
+      "permutation_top": [
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.09292010000671057
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.06587445044352154
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "macro_f1_drop": 0.058074918686031166
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "macro_f1_drop": 0.05130986992418004
+        },
+        {
+          "feature": "Total TCP Flow Time",
+          "macro_f1_drop": 0.04577166117005053
+        },
+        {
+          "feature": "Active Min",
+          "macro_f1_drop": 0.0299424632635074
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "macro_f1_drop": 0.02694335183393363
+        },
+        {
+          "feature": "PSH Flag Count",
+          "macro_f1_drop": 0.025946201340482054
+        },
+        {
+          "feature": "Fwd IAT Total",
+          "macro_f1_drop": 0.025864214474308048
+        },
+        {
+          "feature": "Flow Duration",
+          "macro_f1_drop": 0.022572650507549308
+        }
+      ],
+      "impurity_top": [
+        {
+          "feature": "Dst Port",
+          "importance": 0.059688977683473164
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.045839303886989154
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.04309721885927366
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "importance": 0.032929855063472735
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "importance": 0.03010148330367508
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "importance": 0.026939322519828293
+        },
+        {
+          "feature": "Fwd Segment Size Avg",
+          "importance": 0.026740167185378607
+        },
+        {
+          "feature": "Total TCP Flow Time",
+          "importance": 0.026278229095135868
+        },
+        {
+          "feature": "Flow Duration",
+          "importance": 0.024572518299972358
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "importance": 0.024055189680870663
+        }
+      ]
+    },
+    "original__random_forest_unweighted": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9809690299490709,
+      "permutation_top": [
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.04378956760860812
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.029112435021431758
+        },
+        {
+          "feature": "PSH Flag Count",
+          "macro_f1_drop": 0.019304300507237453
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "macro_f1_drop": 0.017963916575467365
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "macro_f1_drop": 0.012798813482122268
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "macro_f1_drop": 0.007130952811435202
+        },
+        {
+          "feature": "Fwd IAT Mean",
+          "macro_f1_drop": 0.006276837978130242
+        },
+        {
+          "feature": "Fwd Header Length",
+          "macro_f1_drop": 0.005850065850831217
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "macro_f1_drop": 0.004172234179672126
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "macro_f1_drop": 0.003072205372609697
+        }
+      ],
+      "impurity_top": [
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.09293319098148368
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.08010833220847875
+        },
+        {
+          "feature": "Fwd Header Length",
+          "importance": 0.055880973855449254
+        },
+        {
+          "feature": "Dst Port",
+          "importance": 0.052856808069228725
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "importance": 0.04117211482290477
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "importance": 0.03292669730754628
+        },
+        {
+          "feature": "FIN Flag Count",
+          "importance": 0.03217856297230445
+        },
+        {
+          "feature": "Bwd Header Length",
+          "importance": 0.029388455329933127
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "importance": 0.026813576431073165
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "importance": 0.024801052992062325
+        }
+      ]
+    },
+    "host__logistic_regression": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9312574133376342,
+      "permutation_top": [
+        {
+          "feature": "Fwd Seg Size Min",
+          "macro_f1_drop": 0.1385429065234176
+        },
+        {
+          "feature": "src_unique_dst_port_60s",
+          "macro_f1_drop": 0.12923031680898092
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.10760775047306974
+        },
+        {
+          "feature": "src_pcr_60s",
+          "macro_f1_drop": 0.1035699392912488
+        },
+        {
+          "feature": "Fwd IAT Mean",
+          "macro_f1_drop": 0.09647692922294465
+        },
+        {
+          "feature": "CWR Flag Count",
+          "macro_f1_drop": 0.0778131271822095
+        },
+        {
+          "feature": "Bwd IAT Mean",
+          "macro_f1_drop": 0.07552341969357598
+        },
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.07523675828356371
+        },
+        {
+          "feature": "Fwd Header Length",
+          "macro_f1_drop": 0.0739421693449384
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "macro_f1_drop": 0.0710684348256101
+        }
+      ]
+    },
+    "host__random_forest_balanced": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9364186128873886,
+      "permutation_top": [
+        {
+          "feature": "src_unique_dst_port_60s",
+          "macro_f1_drop": 0.07170712876210757
+        },
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.07042894849286929
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.035259238004108795
+        },
+        {
+          "feature": "dst_unique_src_60s",
+          "macro_f1_drop": 0.0207295963586475
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "macro_f1_drop": 0.0192383950495576
+        },
+        {
+          "feature": "PSH Flag Count",
+          "macro_f1_drop": 0.01922814946868375
+        },
+        {
+          "feature": "Total TCP Flow Time",
+          "macro_f1_drop": 0.015107955862174874
+        },
+        {
+          "feature": "src_flows_60s",
+          "macro_f1_drop": 0.012841917814629364
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "macro_f1_drop": 0.006412798349852533
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "macro_f1_drop": 0.006346197763170469
+        }
+      ],
+      "impurity_top": [
+        {
+          "feature": "Dst Port",
+          "importance": 0.061670651881615704
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.048960123379145376
+        },
+        {
+          "feature": "pair_flows_60s",
+          "importance": 0.048949615869281426
+        },
+        {
+          "feature": "src_pcr_60s",
+          "importance": 0.046229453375935446
+        },
+        {
+          "feature": "src_flows_60s",
+          "importance": 0.04567563593782207
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.037495902972258716
+        },
+        {
+          "feature": "dst_unique_src_60s",
+          "importance": 0.024675914870007847
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "importance": 0.02459400591587706
+        },
+        {
+          "feature": "Fwd Segment Size Avg",
+          "importance": 0.021360646714121592
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "importance": 0.021054514819735595
+        }
+      ]
+    },
+    "host__random_forest_unweighted": {
+      "sample_rows": 37958,
+      "baseline_macro_f1": 0.9787993779900973,
+      "permutation_top": [
+        {
+          "feature": "Fwd Act Data Pkts",
+          "macro_f1_drop": 0.021955219738524545
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "macro_f1_drop": 0.019636254669016157
+        },
+        {
+          "feature": "Total TCP Flow Time",
+          "macro_f1_drop": 0.014698099631407224
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "macro_f1_drop": 0.013164948374263075
+        },
+        {
+          "feature": "Dst Port",
+          "macro_f1_drop": 0.011586152418027629
+        },
+        {
+          "feature": "src_unique_dst_port_60s",
+          "macro_f1_drop": 0.003947755480018318
+        },
+        {
+          "feature": "Average Packet Size",
+          "macro_f1_drop": 0.002722059912990312
+        },
+        {
+          "feature": "pair_flows_60s",
+          "macro_f1_drop": 0.001026339542746742
+        },
+        {
+          "feature": "src_unique_dst_ip_60s",
+          "macro_f1_drop": 0.0004559685864394444
+        },
+        {
+          "feature": "src_rst_syn_ratio_60s",
+          "macro_f1_drop": 0.0001895934287213426
+        }
+      ],
+      "impurity_top": [
+        {
+          "feature": "pair_flows_60s",
+          "importance": 0.13480671491789922
+        },
+        {
+          "feature": "src_flows_60s",
+          "importance": 0.09397063275250365
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.08341784348046248
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.0599898617400811
+        },
+        {
+          "feature": "pair_fwd_bytes_std_60s",
+          "importance": 0.03478081312098308
+        },
+        {
+          "feature": "src_rst_syn_ratio_60s",
+          "importance": 0.034118982775794116
+        },
+        {
+          "feature": "src_pcr_60s",
+          "importance": 0.028640357063582506
+        },
+        {
+          "feature": "src_unique_dst_ip_60s",
+          "importance": 0.02664332009442766
+        },
+        {
+          "feature": "Bwd Init Win Bytes",
+          "importance": 0.025415146735617934
+        },
+        {
+          "feature": "Bwd Header Length",
+          "importance": 0.0250015302233117
+        }
+      ]
+    }
+  }
+}
