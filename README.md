@@ -36,6 +36,7 @@ Every script below except 12 opens only `train.parquet` and `val.parquet`.
 | `12_evaluate_test.py` | `--freeze` fixes the test-set detectors and their validation thresholds before the host test split exists; without options it runs the single test-set evaluation (refuses to run twice). The only script that opens `test.parquet`. | `results/test_evaluation/` |
 | `13_feature_checks.py` | Identifier-shortcut checks (which raw columns are not inputs; forests trained on Dst Port and TCP initial window sizes only), precision and recall at every threshold, and the top features by permutation and impurity importance. Reads test numbers from `results/test_evaluation/metrics.json` without reopening the test set. | `results/feature_checks/` |
 | `14_figures.py` | Report figures from saved results (no data or model is reloaded): leave-one-attack-out recall, detection curve, validation vs test false-positive rate, suspect-columns-only forests, test confusion matrix, feature importance. | `results/figures/` |
+| `15_check_report_numbers.py` | Checks every number in the report's tables and text, and on the slides, against the saved results; prints OK or MISMATCH for each claim and exits 1 if any differ. The report and slides are not in the repo, so their paths are arguments. | prints only |
 
 ```bash
 python 03_train.py --sample-frac 0.05                             # quick trial
@@ -66,6 +67,7 @@ python 10_host_features.py --splits test
 python 12_evaluate_test.py
 python 13_feature_checks.py
 python 14_figures.py
+python 15_check_report_numbers.py --report "Final Report.docx" --slides <deck>/project/slides
 ```
 
 Scripts 05, 06 and 08 compare against the models in `results/primary/models/`,
