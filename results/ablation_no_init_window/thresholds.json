@@ -1,0 +1,53 @@
+{
+  "note": "Thresholds were chosen on this same validation set. These recall values are not final estimates.",
+  "models": {
+    "logistic_regression": [
+      {
+        "target_fpr_weighted": 0.001,
+        "threshold": 0.9999846660575713,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.000997187662450143,
+        "recall": 0.42252302853291396
+      },
+      {
+        "target_fpr_weighted": 0.01,
+        "threshold": 0.9821674358099699,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.009997766832555054,
+        "recall": 0.9895725679622557
+      }
+    ],
+    "random_forest_balanced": [
+      {
+        "target_fpr_weighted": 0.001,
+        "threshold": 0.10999999999999999,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.000932435044163531,
+        "recall": 0.9999943832846552
+      },
+      {
+        "target_fpr_weighted": 0.01,
+        "threshold": 0.010000000000000009,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.009771134948694013,
+        "recall": 0.9999971916423276
+      }
+    ],
+    "random_forest_unweighted": [
+      {
+        "target_fpr_weighted": 0.001,
+        "threshold": 0.06000000000000005,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.0008288310932467394,
+        "recall": 0.9999943832846552
+      },
+      {
+        "target_fpr_weighted": 0.01,
+        "threshold": 0.010000000000000009,
+        "rule": "attack if 1 - P(BENIGN) > threshold",
+        "achieved_fpr_weighted": 0.004170053030222529,
+        "recall": 0.9999971916423276
+      }
+    ]
+  }
+}

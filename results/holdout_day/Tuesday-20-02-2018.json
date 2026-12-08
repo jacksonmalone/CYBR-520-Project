@@ -1,0 +1,374 @@
+{
+  "day": "Tuesday-20-02-2018",
+  "training_rows": 3565852,
+  "training_rows_per_class": {
+    "BENIGN": 1320614,
+    "Botnet Ares": 100045,
+    "DDoS-HOIC": 757606,
+    "DDoS-LOIC-UDP": 1211,
+    "DoS GoldenEye": 15792,
+    "DoS Hulk": 1262212,
+    "DoS Slowloris": 5943,
+    "Infiltration - Communication Victim Attacker": 144,
+    "Infiltration - Dropbox Download": 61,
+    "Infiltration - NMAP Portscan": 36084,
+    "SSH-BruteForce": 65938,
+    "Web Attack": 202
+  },
+  "unseen_classes": [
+    "DDoS-LOIC-HTTP"
+  ],
+  "models": {
+    "logistic_regression": {
+      "train_seconds": 125.8,
+      "holdout_all_rows": {
+        "rows": 410072,
+        "per_class": {
+          "BENIGN": {
+            "rows": 168131,
+            "false_positive_rate_weighted": 0.0932903267971682,
+            "false_positive_rows": 15685
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 241305,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.01280122666335136,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 636,
+            "recall_as_class": 0.9056603773584906,
+            "recall_as_any_attack": 0.9056603773584906,
+            "precision_weighted": 1.0,
+            "f1": 0.9504950495049505
+          }
+        },
+        "binary": {
+          "recall": 0.01514832128494137,
+          "precision_weighted": 0.011548308571900683,
+          "false_positive_rate_weighted": 0.0932903267971682,
+          "missed_attack_rows": 238276,
+          "pr_auc_weighted": 0.0631141431034834
+        },
+        "binary_seen_classes": {
+          "recall": 0.9056603773584906,
+          "precision_weighted": 0.0018327985419121881,
+          "false_positive_rate_weighted": 0.0932903267971682,
+          "missed_attack_rows": 60,
+          "pr_auc_weighted": 0.3352850958889074
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 0.09970734363302255,
+            "false_positive_rows": 2930
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.010857511283043198,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 0.8717948717948718,
+            "recall_as_any_attack": 0.8717948717948718,
+            "precision_weighted": 1.0,
+            "f1": 0.9315068493150686
+          }
+        },
+        "binary": {
+          "recall": 0.012585900702648443,
+          "precision_weighted": 0.008275861454118835,
+          "false_positive_rate_weighted": 0.09970734363302255,
+          "missed_attack_rows": 38364,
+          "pr_auc_weighted": 0.05955270582378584
+        },
+        "binary_seen_classes": {
+          "recall": 0.8717948717948718,
+          "precision_weighted": 0.0011590941152404847,
+          "false_positive_rate_weighted": 0.09970734363302255,
+          "missed_attack_rows": 10,
+          "pr_auc_weighted": 0.673689439582407
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 0.08861362553596952,
+            "false_positive_rows": 2604
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 0.9994844827989176,
+            "f1": 0.9997421749428329
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.4272768735034919,
+          "false_positive_rate_weighted": 0.08861362553596952,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.9585606849959063
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.0014954942255738224,
+          "false_positive_rate_weighted": 0.08861362553596952,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 0.6610226680870871
+        }
+      }
+    },
+    "random_forest_balanced": {
+      "train_seconds": 68.3,
+      "holdout_all_rows": {
+        "rows": 410072,
+        "per_class": {
+          "BENIGN": {
+            "rows": 168131,
+            "false_positive_rate_weighted": 2.973844302769597e-05,
+            "false_positive_rows": 5
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 241305,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 636,
+            "recall_as_class": 0.9056603773584906,
+            "recall_as_any_attack": 0.9056603773584906,
+            "precision_weighted": 1.0,
+            "f1": 0.9504950495049505
+          }
+        },
+        "binary": {
+          "recall": 0.0023807457189976068,
+          "precision_weighted": 0.852073135981173,
+          "false_positive_rate_weighted": 2.973844302769597e-05,
+          "missed_attack_rows": 241365,
+          "pr_auc_weighted": 0.9669720542154625
+        },
+        "binary_seen_classes": {
+          "recall": 0.9056603773584906,
+          "precision_weighted": 0.852073135981173,
+          "false_positive_rate_weighted": 2.973844302769597e-05,
+          "missed_attack_rows": 60,
+          "pr_auc_weighted": 0.9195622282882259
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 0.0001020894303409787,
+            "false_positive_rows": 3
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 0.8717948717948718,
+            "recall_as_any_attack": 0.8717948717948718,
+            "precision_weighted": 1.0,
+            "f1": 0.9315068493150686
+          }
+        },
+        "binary": {
+          "recall": 0.0017501866007772887,
+          "precision_weighted": 0.5312563557412565,
+          "false_positive_rate_weighted": 0.0001020894303409787,
+          "missed_attack_rows": 38785,
+          "pr_auc_weighted": 0.963687325011602
+        },
+        "binary_seen_classes": {
+          "recall": 0.8717948717948718,
+          "precision_weighted": 0.5312563557412565,
+          "false_positive_rate_weighted": 0.0001020894303409787,
+          "missed_attack_rows": 10,
+          "pr_auc_weighted": 0.8861218441559452
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 0.0001020894303409787,
+            "false_positive_rows": 3
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 0.9984581381281407,
+          "false_positive_rate_weighted": 0.0001020894303409787,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 0.5652236634088927,
+          "false_positive_rate_weighted": 0.0001020894303409787,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      }
+    },
+    "random_forest_unweighted": {
+      "train_seconds": 151.1,
+      "holdout_all_rows": {
+        "rows": 410072,
+        "per_class": {
+          "BENIGN": {
+            "rows": 168131,
+            "false_positive_rate_weighted": 1.1895402855864252e-05,
+            "false_positive_rows": 2
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 241305,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 636,
+            "recall_as_class": 0.9056603773584906,
+            "recall_as_any_attack": 0.9056603773584906,
+            "precision_weighted": 1.0,
+            "f1": 0.9504950495049505
+          }
+        },
+        "binary": {
+          "recall": 0.0023807457189976068,
+          "precision_weighted": 0.9350658302527699,
+          "false_positive_rate_weighted": 1.1895402855864252e-05,
+          "missed_attack_rows": 241365,
+          "pr_auc_weighted": 0.9755559637616675
+        },
+        "binary_seen_classes": {
+          "recall": 0.9056603773584906,
+          "precision_weighted": 0.9350658302527699,
+          "false_positive_rate_weighted": 1.1895402855864252e-05,
+          "missed_attack_rows": 60,
+          "pr_auc_weighted": 0.9638958945939354
+        }
+      },
+      "holdout_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 3.402981011365957e-05,
+            "false_positive_rows": 1
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 0.0,
+            "recall_as_any_attack": 0.0,
+            "precision_weighted": 0.0,
+            "f1": 0.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 0.8717948717948718,
+            "recall_as_any_attack": 0.8717948717948718,
+            "precision_weighted": 1.0,
+            "f1": 0.9315068493150686
+          }
+        },
+        "binary": {
+          "recall": 0.0017501866007772887,
+          "precision_weighted": 0.7727317549854927,
+          "false_positive_rate_weighted": 3.402981011365957e-05,
+          "missed_attack_rows": 38785,
+          "pr_auc_weighted": 0.9627985430107424
+        },
+        "binary_seen_classes": {
+          "recall": 0.8717948717948718,
+          "precision_weighted": 0.7727317549854927,
+          "false_positive_rate_weighted": 3.402981011365957e-05,
+          "missed_attack_rows": 10,
+          "pr_auc_weighted": 0.9228757888929507
+        }
+      },
+      "baseline_val_rows": {
+        "rows": 68239,
+        "per_class": {
+          "BENIGN": {
+            "rows": 29386,
+            "false_positive_rate_weighted": 0.0,
+            "false_positive_rows": 0
+          },
+          "DDoS-LOIC-HTTP": {
+            "rows": 38775,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          },
+          "DDoS-LOIC-UDP": {
+            "rows": 78,
+            "recall_as_class": 1.0,
+            "recall_as_any_attack": 1.0,
+            "precision_weighted": 1.0,
+            "f1": 1.0
+          }
+        },
+        "binary": {
+          "recall": 1.0,
+          "precision_weighted": 1.0,
+          "false_positive_rate_weighted": 0.0,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        },
+        "binary_seen_classes": {
+          "recall": 1.0,
+          "precision_weighted": 1.0,
+          "false_positive_rate_weighted": 0.0,
+          "missed_attack_rows": 0,
+          "pr_auc_weighted": 1.0
+        }
+      }
+    }
+  }
+}

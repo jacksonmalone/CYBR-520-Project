@@ -1,0 +1,14 @@
+true \ predicted,BENIGN,Botnet Ares,DDoS-HOIC,DDoS-LOIC-HTTP,DDoS-LOIC-UDP,DoS GoldenEye,DoS Hulk,DoS Slowloris,Infiltration - Communication Victim Attacker,Infiltration - Dropbox Download,Infiltration - NMAP Portscan,SSH-BruteForce,Web Attack
+BENIGN,312715,0,0,0,0,0,0,0,0,0,7,0,0
+Botnet Ares,0,21438,0,0,0,0,0,0,0,0,0,0,0
+DDoS-HOIC,1691,0,160653,0,0,0,0,0,0,0,0,0,0
+DDoS-LOIC-HTTP,0,0,0,43399,0,0,0,0,0,0,0,0,0
+DDoS-LOIC-UDP,0,0,0,0,380,0,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,0,0,0,3384,0,0,0,0,0,0,0
+DoS Hulk,0,0,0,0,0,0,270474,0,0,0,0,0,0
+DoS Slowloris,1,0,0,0,0,0,0,1273,0,0,0,0,0
+Infiltration - Communication Victim Attacker,4,0,0,0,0,0,0,0,27,0,0,0,0
+Infiltration - Dropbox Download,7,0,0,0,0,0,0,0,0,6,0,0,0
+Infiltration - NMAP Portscan,1,0,0,0,0,0,0,0,0,0,7731,0,0
+SSH-BruteForce,0,0,0,0,0,0,0,0,0,0,0,14130,0
+Web Attack,0,0,0,0,0,0,0,0,0,0,0,0,41

@@ -1,0 +1,121 @@
+{
+  "folds": [
+    "Tuesday-20-02-2018",
+    "Wednesday-21-02-2018",
+    "Thursday-22-02-2018",
+    "Friday-23-02-2018",
+    "Wednesday-28-02-2018",
+    "Thursday-01-03-2018"
+  ],
+  "trees": 100,
+  "seed": 520,
+  "skip_lr": false,
+  "data_dir": "data/prepared",
+  "baseline_models": "results/primary",
+  "splits_loaded": [
+    "train",
+    "val"
+  ],
+  "runtimes": {
+    "load data": {
+      "seconds": 6.3,
+      "peak_memory_gb_so_far": 3.29
+    },
+    "Tuesday-20-02-2018: prepare": {
+      "seconds": 37.8,
+      "peak_memory_gb_so_far": 7.57
+    },
+    "Tuesday-20-02-2018: logistic_regression": {
+      "seconds": 126.3,
+      "peak_memory_gb_so_far": 7.57
+    },
+    "Tuesday-20-02-2018: random_forest_balanced": {
+      "seconds": 68.4,
+      "peak_memory_gb_so_far": 7.57
+    },
+    "Tuesday-20-02-2018: random_forest_unweighted": {
+      "seconds": 151.2,
+      "peak_memory_gb_so_far": 7.57
+    },
+    "Wednesday-21-02-2018: prepare": {
+      "seconds": 26.3,
+      "peak_memory_gb_so_far": 10.86
+    },
+    "Wednesday-21-02-2018: logistic_regression": {
+      "seconds": 110.3,
+      "peak_memory_gb_so_far": 10.86
+    },
+    "Wednesday-21-02-2018: random_forest_balanced": {
+      "seconds": 51.5,
+      "peak_memory_gb_so_far": 10.86
+    },
+    "Wednesday-21-02-2018: random_forest_unweighted": {
+      "seconds": 122.2,
+      "peak_memory_gb_so_far": 10.86
+    },
+    "Thursday-22-02-2018: prepare": {
+      "seconds": 33.4,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-22-02-2018: logistic_regression": {
+      "seconds": 126.2,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-22-02-2018: random_forest_balanced": {
+      "seconds": 66.3,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-22-02-2018: random_forest_unweighted": {
+      "seconds": 137.5,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Friday-23-02-2018: prepare": {
+      "seconds": 33.7,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Friday-23-02-2018: logistic_regression": {
+      "seconds": 139.8,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Friday-23-02-2018: random_forest_balanced": {
+      "seconds": 67.7,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Friday-23-02-2018: random_forest_unweighted": {
+      "seconds": 138.6,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Wednesday-28-02-2018: prepare": {
+      "seconds": 32.5,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Wednesday-28-02-2018: logistic_regression": {
+      "seconds": 121.3,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Wednesday-28-02-2018: random_forest_balanced": {
+      "seconds": 72.8,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Wednesday-28-02-2018: random_forest_unweighted": {
+      "seconds": 138.5,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-01-03-2018: prepare": {
+      "seconds": 35.5,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-01-03-2018: logistic_regression": {
+      "seconds": 115.9,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-01-03-2018: random_forest_balanced": {
+      "seconds": 61.8,
+      "peak_memory_gb_so_far": 11.93
+    },
+    "Thursday-01-03-2018: random_forest_unweighted": {
+      "seconds": 134.5,
+      "peak_memory_gb_so_far": 11.93
+    }
+  }
+}
