@@ -1,0 +1,14 @@
+Boundary check passed
+Friday-02-03-2018: already computed
+Friday-16-02-2018: already computed
+Friday-23-02-2018: already computed
+Thursday-01-03-2018: already computed
+Thursday-15-02-2018: already computed
+Thursday-22-02-2018: already computed
+Tuesday-20-02-2018: already computed
+Wednesday-14-02-2018: already computed
+Wednesday-21-02-2018: already computed
+Wednesday-28-02-2018: already computed
+Writing data/prepared_host/test.parquet
+  666,456 rows, all with host features
+Done. Per-day features are kept in data/prepared_host/.tmp_host/ so --splits test can reuse them.

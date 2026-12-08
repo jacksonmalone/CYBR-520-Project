@@ -1,0 +1,7 @@
+original logistic_regression: scored 666,456 test rows
+original random_forest_balanced: scored 666,456 test rows
+original random_forest_unweighted: scored 666,456 test rows
+host logistic_regression: scored 666,456 test rows
+host random_forest_balanced: scored 666,456 test rows
+host random_forest_unweighted: scored 666,456 test rows
+Wrote results/test_evaluation/summary.md

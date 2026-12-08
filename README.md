@@ -18,8 +18,8 @@ python tests/test_train.py                                        # metric-code 
 
 ## Experiments
 
-Every script below opens only `train.parquet` and `val.parquet`. No script opens
-`test.parquet`. Scripts 03, 06, 08, 09 and 10 list their options with `--help`.
+Every script below except 12 opens only `train.parquet` and `val.parquet`.
+`12_evaluate_test.py` (and `10_host_features.py --splits test`) open `test.parquet`, once, after the freeze. Scripts 03, 06, 08, 09, 10 and 12 list their options with `--help`.
 
 | Script | What it does | Output |
 |---|---|---|
@@ -33,6 +33,7 @@ Every script below opens only `train.parquet` and `val.parquet`. No script opens
 | `09_isolation_forest.py` | Isolation forest trained on benign training rows only; recall per class at 0.1% and 1% benign false-positive rate, compared with the leave-one-attack-out forests. `--transform log` applies a signed log; `--feature-set compact` uses the 13 host-experiment features. | `results/isolation_forest[_log]/` |
 | `10_host_features.py` | Builds the 8 per-host 60-second window features from all raw flows and adds them to the prepared rows (train and validation by default; `--splits test` only at the freeze). Tests: `tests/test_host_features.py`. | `data/prepared_host/` |
 | `11_combine_detectors.py` | Combines the original-feature and host-feature forests of each leave-one-attack-out fold (flag if either forest flags), using scores saved by `08 --save-scores`. Tests: `tests/test_combine.py`. | `results/combined_detectors/` |
+| `12_evaluate_test.py` | `--freeze` fixes the test-set detectors and their validation thresholds before the host test split exists; without options it runs the single test-set evaluation (refuses to run twice). The only script that opens `test.parquet`. | `results/test_evaluation/` |
 
 ```bash
 python 03_train.py --sample-frac 0.05                             # quick trial
@@ -56,6 +57,11 @@ python 09_isolation_forest.py --feature-set compact --data-dir data/prepared_hos
 python 08_leave_one_attack_out.py --skip-lr --save-scores --out-dir results/leave_one_attack_out_scores
 python 08_leave_one_attack_out.py --skip-lr --save-scores --data-dir data/prepared_host --primary-dir results/host_primary --out-dir results/host_leave_one_attack_out_scores
 python 11_combine_detectors.py
+
+# test set, once, after the freeze
+python 12_evaluate_test.py --freeze
+python 10_host_features.py --splits test
+python 12_evaluate_test.py
 ```
 
 Scripts 05, 06 and 08 compare against the models in `results/primary/models/`,
