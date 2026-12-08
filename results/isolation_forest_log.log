@@ -1,0 +1,4 @@
+[load data] 5.5 s, peak memory 2.72 GB
+[fit] 13.2 s, peak memory 6.42 GB
+[score] 6.1 s, peak memory 9.43 GB
+Wrote results/isolation_forest_log/summary.md

@@ -1,0 +1,4 @@
+[load data] 1.0 s, peak memory 1.04 GB
+[fit] 1.7 s, peak memory 1.97 GB
+[score] 2.8 s, peak memory 2.25 GB
+Wrote results/host_isolation_forest/summary.md
