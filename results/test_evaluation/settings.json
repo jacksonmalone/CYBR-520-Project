@@ -1,0 +1,21 @@
+{
+  "freeze": "results/test_evaluation/freeze.json",
+  "file_sha256": {
+    "results/primary/models/logistic_regression.joblib": "34f562b18cead2ed0fba71c20e3ea6dbf7c535277c3e33816e4cf02e7b21ae35",
+    "results/primary/models/random_forest_balanced.joblib": "3ea35b357f36315168b5bec4196ae5ee4169d4fd63d7ed88ea4a574f0103108f",
+    "results/primary/models/random_forest_unweighted.joblib": "27015ecf4acd91c0e8c3545c19e43f729cd0cb01d6a95f77d83e6d68a03208cb",
+    "results/host_primary/models/logistic_regression.joblib": "62f9788ba08637a58047929ff952b9b2b5ad23cd542464ded605691b36aa1b1b",
+    "results/host_primary/models/random_forest_balanced.joblib": "547a3d1bfa97fdc6e78eab9aca7aee359d0a806f21396ca7e19cd70a453aa335",
+    "results/host_primary/models/random_forest_unweighted.joblib": "7c00d6a664ed42ed823c6ee7ecdfa5617e2f5470cf9252ff56c05d0ec4d0b09d",
+    "results/primary/thresholds.json": "29fea998724f7e3d51d1e8de5f4106a3c667874979ddb19592932217254a5677",
+    "results/host_primary/thresholds.json": "0142a8f121ff43893b78296349aae79ec83691b5791fd7723ac1b1de92b4bd28"
+  },
+  "test_sha256": {
+    "original": "3c94000a996a9a971fc355e9c6931ea3c1cb7fb63c6b0918d3755db500f0f195",
+    "host": "218b05493634bf4f16abc158194229c03aa8a0cad74637dc30e8325159c86c7d"
+  },
+  "splits_loaded": [
+    "test (scored)",
+    "val (only through freeze.json and results/*/metrics.json)"
+  ]
+}

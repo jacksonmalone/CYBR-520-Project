@@ -253,11 +253,15 @@ def main() -> None:
     spec["host_features"] = FEATURES
     (args.out_dir / "features.json").write_text(json.dumps(spec, indent=2) + "\n")
     config = json.loads((PREPARED / "config.json").read_text())
+    previous = args.out_dir / "config.json"     # keep the record of splits built earlier
+    written = (json.loads(previous.read_text()).get("host_features", {})
+               .get("splits_written", []) if previous.exists() else [])
     config["host_features"] = {
         "features": FEATURES, "window_seconds": WINDOW_SECONDS,
         "window": "trailing, current flow included, same-timestamp flows excluded",
         "source": str(SOURCE), "days": [p.stem for p in days],
-        "evaluation_tag": TAG, "splits_written": args.splits,
+        "evaluation_tag": TAG,
+        "splits_written": [s for s in ("train", "val", "test") if s in written + args.splits],
         "duckdb_version": duckdb.__version__,
     }
     (args.out_dir / "config.json").write_text(json.dumps(config, indent=2) + "\n")

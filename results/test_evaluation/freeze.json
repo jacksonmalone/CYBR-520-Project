@@ -1,0 +1,81 @@
+{
+  "note": "Written before data/prepared_host/test.parquet existed. All thresholds were chosen on validation.",
+  "file_sha256": {
+    "results/primary/models/logistic_regression.joblib": "34f562b18cead2ed0fba71c20e3ea6dbf7c535277c3e33816e4cf02e7b21ae35",
+    "results/primary/models/random_forest_balanced.joblib": "3ea35b357f36315168b5bec4196ae5ee4169d4fd63d7ed88ea4a574f0103108f",
+    "results/primary/models/random_forest_unweighted.joblib": "27015ecf4acd91c0e8c3545c19e43f729cd0cb01d6a95f77d83e6d68a03208cb",
+    "results/host_primary/models/logistic_regression.joblib": "62f9788ba08637a58047929ff952b9b2b5ad23cd542464ded605691b36aa1b1b",
+    "results/host_primary/models/random_forest_balanced.joblib": "547a3d1bfa97fdc6e78eab9aca7aee359d0a806f21396ca7e19cd70a453aa335",
+    "results/host_primary/models/random_forest_unweighted.joblib": "7c00d6a664ed42ed823c6ee7ecdfa5617e2f5470cf9252ff56c05d0ec4d0b09d",
+    "results/primary/thresholds.json": "29fea998724f7e3d51d1e8de5f4106a3c667874979ddb19592932217254a5677",
+    "results/host_primary/thresholds.json": "0142a8f121ff43893b78296349aae79ec83691b5791fd7723ac1b1de92b4bd28"
+  },
+  "single_thresholds": {
+    "original": {
+      "logistic_regression": {
+        "0.001": 0.999958530836011,
+        "0.01": 0.9715251550078392
+      },
+      "random_forest_balanced": {
+        "0.001": 0.08999999999999997,
+        "0.01": 0.020000000000000018
+      },
+      "random_forest_unweighted": {
+        "0.001": 0.06000000000000005,
+        "0.01": 0.010000000000000009
+      }
+    },
+    "host": {
+      "logistic_regression": {
+        "0.001": 0.9991852300590836,
+        "0.01": 0.7128002643585205
+      },
+      "random_forest_balanced": {
+        "0.001": 0.31999999999999995,
+        "0.01": 0.030000000000000027
+      },
+      "random_forest_unweighted": {
+        "0.001": 0.21999999999999997,
+        "0.01": 0.010000000000000009
+      }
+    }
+  },
+  "combined_thresholds": {
+    "random_forest_balanced": {
+      "0.001": {
+        "per_forest_fpr_q": 0.0005762964489740652,
+        "threshold_original": 0.14,
+        "threshold_host": 0.32999999999999996,
+        "val_benign_fpr": 0.0009615724038879412,
+        "val_recall": 0.9999943832846552
+      },
+      "0.01": {
+        "per_forest_fpr_q": 0.007883593582782265,
+        "threshold_original": 0.030000000000000027,
+        "threshold_host": 0.06000000000000005,
+        "val_benign_fpr": 0.009868257722324025,
+        "val_recall": 0.9999971916423276
+      }
+    },
+    "random_forest_unweighted": {
+      "0.001": {
+        "per_forest_fpr_q": 0.0006507618349032178,
+        "threshold_original": 0.07999999999999996,
+        "threshold_host": 0.21999999999999997,
+        "val_benign_fpr": 0.0008968199688918542,
+        "val_recall": 0.9999971916423276
+      },
+      "0.01": {
+        "per_forest_fpr_q": 0.006928500664128529,
+        "threshold_original": 0.020000000000000018,
+        "threshold_host": 0.07999999999999996,
+        "val_benign_fpr": 0.008806313951624819,
+        "val_recall": 0.9999971916423276
+      }
+    }
+  },
+  "chosen": {
+    "0.001": "combined (each forest type)",
+    "0.01": "host-feature forest alone (each forest type)"
+  }
+}
