@@ -1,0 +1,231 @@
+{
+  "folds": [
+    "Botnet Ares",
+    "DDoS-HOIC",
+    "DDoS-LOIC-HTTP",
+    "DDoS-LOIC-UDP",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowloris",
+    "Infiltration - Communication Victim Attacker",
+    "Infiltration - Dropbox Download",
+    "Infiltration - NMAP Portscan",
+    "SSH-BruteForce",
+    "Web Attack"
+  ],
+  "trees": 100,
+  "seed": 520,
+  "skip_lr": false,
+  "fpr_targets": [
+    0.001,
+    0.01
+  ],
+  "data_dir": "data/prepared",
+  "baseline_models": "results/primary",
+  "splits_loaded": [
+    "train",
+    "val"
+  ],
+  "runtimes": {
+    "load data": {
+      "seconds": 6.1,
+      "peak_memory_gb_so_far": 2.72
+    },
+    "baseline predictions": {
+      "seconds": 2.1,
+      "peak_memory_gb_so_far": 3.8
+    },
+    "Botnet Ares: prepare": {
+      "seconds": 33.3,
+      "peak_memory_gb_so_far": 8.34
+    },
+    "Botnet Ares: logistic_regression": {
+      "seconds": 154.3,
+      "peak_memory_gb_so_far": 8.34
+    },
+    "Botnet Ares: random_forest_balanced": {
+      "seconds": 84.4,
+      "peak_memory_gb_so_far": 8.34
+    },
+    "Botnet Ares: random_forest_unweighted": {
+      "seconds": 166.1,
+      "peak_memory_gb_so_far": 8.34
+    },
+    "DDoS-HOIC: prepare": {
+      "seconds": 27.8,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-HOIC: logistic_regression": {
+      "seconds": 109.0,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-HOIC: random_forest_balanced": {
+      "seconds": 52.6,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-HOIC: random_forest_unweighted": {
+      "seconds": 135.2,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-HTTP: prepare": {
+      "seconds": 33.6,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-HTTP: logistic_regression": {
+      "seconds": 127.0,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-HTTP: random_forest_balanced": {
+      "seconds": 61.5,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-HTTP: random_forest_unweighted": {
+      "seconds": 154.8,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-UDP: prepare": {
+      "seconds": 37.7,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-UDP: logistic_regression": {
+      "seconds": 192.0,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-UDP: random_forest_balanced": {
+      "seconds": 65.9,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DDoS-LOIC-UDP: random_forest_unweighted": {
+      "seconds": 149.1,
+      "peak_memory_gb_so_far": 10.7
+    },
+    "DoS GoldenEye: prepare": {
+      "seconds": 35.7,
+      "peak_memory_gb_so_far": 10.98
+    },
+    "DoS GoldenEye: logistic_regression": {
+      "seconds": 146.8,
+      "peak_memory_gb_so_far": 10.98
+    },
+    "DoS GoldenEye: random_forest_balanced": {
+      "seconds": 71.9,
+      "peak_memory_gb_so_far": 10.98
+    },
+    "DoS GoldenEye: random_forest_unweighted": {
+      "seconds": 145.8,
+      "peak_memory_gb_so_far": 10.98
+    },
+    "DoS Hulk: prepare": {
+      "seconds": 22.9,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Hulk: logistic_regression": {
+      "seconds": 88.5,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Hulk: random_forest_balanced": {
+      "seconds": 42.2,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Hulk: random_forest_unweighted": {
+      "seconds": 125.2,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Slowloris: prepare": {
+      "seconds": 37.5,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Slowloris: logistic_regression": {
+      "seconds": 135.7,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Slowloris: random_forest_balanced": {
+      "seconds": 71.7,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "DoS Slowloris: random_forest_unweighted": {
+      "seconds": 147.4,
+      "peak_memory_gb_so_far": 11.28
+    },
+    "Infiltration - Communication Victim Attacker: prepare": {
+      "seconds": 36.9,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Communication Victim Attacker: logistic_regression": {
+      "seconds": 139.8,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Communication Victim Attacker: random_forest_balanced": {
+      "seconds": 72.0,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Communication Victim Attacker: random_forest_unweighted": {
+      "seconds": 148.9,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Dropbox Download: prepare": {
+      "seconds": 37.5,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Dropbox Download: logistic_regression": {
+      "seconds": 68.5,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Dropbox Download: random_forest_balanced": {
+      "seconds": 68.8,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - Dropbox Download: random_forest_unweighted": {
+      "seconds": 138.1,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - NMAP Portscan: prepare": {
+      "seconds": 35.0,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - NMAP Portscan: logistic_regression": {
+      "seconds": 129.5,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - NMAP Portscan: random_forest_balanced": {
+      "seconds": 65.8,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Infiltration - NMAP Portscan: random_forest_unweighted": {
+      "seconds": 124.7,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "SSH-BruteForce: prepare": {
+      "seconds": 34.4,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "SSH-BruteForce: logistic_regression": {
+      "seconds": 136.7,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "SSH-BruteForce: random_forest_balanced": {
+      "seconds": 69.4,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "SSH-BruteForce: random_forest_unweighted": {
+      "seconds": 151.1,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Web Attack: prepare": {
+      "seconds": 35.7,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Web Attack: logistic_regression": {
+      "seconds": 133.0,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Web Attack: random_forest_balanced": {
+      "seconds": 70.5,
+      "peak_memory_gb_so_far": 11.73
+    },
+    "Web Attack: random_forest_unweighted": {
+      "seconds": 143.0,
+      "peak_memory_gb_so_far": 11.73
+    }
+  }
+}
