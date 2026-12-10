@@ -9,10 +9,11 @@ fig2_detection_curve.png    recall against benign FPR on validation (log scale),
                             the 0.1% and 1% targets
 fig3_fpr_val_vs_test.png    benign FPR at the frozen 0.1% thresholds, validation vs test
 fig4_suspect_columns.png    validation macro-F1 of forests trained on suspect columns only
-fig5_confusion_test.png     test-set confusion matrix (row %) of the host-feature unweighted
+fig5_confusion_test.png     test-set confusion matrix (raw row counts; shading = row %) of the host-feature unweighted
                             forest, from the single test evaluation
 fig6_feature_importance.png top 6 features by permutation importance, balanced forests,
                             original vs host features
+plotted_values.json         the numbers every figure draws, checked by 15_check_report_numbers.py
 """
 import json
 from pathlib import Path
@@ -33,6 +34,7 @@ plt.rcParams.update({
     "axes.titleweight": "bold", "axes.titlecolor": TEXT, "legend.frameon": False,
     "savefig.dpi": 200, "savefig.bbox": "tight",
 })
+PLOTTED = {}      # the values each figure draws, saved for 15_check_report_numbers.py
 SHORT = {"Infiltration - Communication Victim Attacker": "Inf. Comm. Victim Attacker",
          "Infiltration - Dropbox Download": "Inf. Dropbox Download",
          "Infiltration - NMAP Portscan": "Inf. NMAP Portscan"}
@@ -58,6 +60,8 @@ def fig1() -> None:
             values = [100 * r["forests"]["random_forest_unweighted"][key][field]
                       for r in results]
             ax.barh(y + (1 - k) * h, values, height=h - 0.03, color=color, label=name)
+            for r, v in zip(results, values):
+                PLOTTED.setdefault("fig1", {}).setdefault(r["left_out"], {}).setdefault(key, {})[field] = v
         ax.set_xlim(0, 100)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xlabel("Recall on left-out class (%)")
@@ -90,6 +94,8 @@ def fig2() -> None:
     for prefix, color, name in series:
         fp, tp = weighted_curve(Path(prefix + "_val_predictions.npz"))
         keep = fp > 0
+        PLOTTED.setdefault("fig2", {})[prefix] = {
+            t: float(100 * tp[fp <= float(t)].max()) for t in ("0.001", "0.01")}
         ax.plot(100 * fp[keep], 100 * tp[keep], color=color, linewidth=2, label=name)
     for x, text, side in ((0.1, "0.1% target ", "right"), (1, " 1% target", "left")):
         ax.axvline(x, color=AXIS, linewidth=1, linestyle="--")
@@ -117,6 +123,7 @@ def fig3() -> None:
         e = entry["frozen 0.001"]
         rows.append((f"{fs} {short}", 100 * e["val"]["fpr"], 100 * e["test"]["fpr"]))
     rows = rows[::-1]
+    PLOTTED["fig3"] = {label: {"val": v, "test": t} for label, v, t in rows}
     fig, ax = plt.subplots(figsize=(6.0, 3.4))
     y = np.arange(len(rows))
     for i, (_, v, t) in enumerate(rows):
@@ -149,6 +156,7 @@ def fig4() -> None:
     primary = json.loads(Path("results/primary/metrics.json").read_text())
     items = [(name, s["macro_f1"]) for name, s in checks["suspect"]["subsets"].items()]
     items.append(("All 83 features", primary["random_forest_balanced"]["macro_f1"]))
+    PLOTTED["fig4"] = dict(items)
     fig, ax = plt.subplots(figsize=(6.0, 2.6))
     y = np.arange(len(items))[::-1]
     ax.barh(y, [v for _, v in items], height=0.6, color=BLUE)
@@ -172,16 +180,15 @@ def fig5() -> None:
              for c in classes]
     cm = np.array(test["models"]["host__random_forest_unweighted"]["argmax"]
                   ["confusion_counts"], float)
+    PLOTTED["fig5"] = {"classes": list(classes), "counts": cm.astype(int).tolist()}
     share = cm / cm.sum(axis=1, keepdims=True) * 100
     ramp = LinearSegmentedColormap.from_list("blue", ["#ffffff", "#cfe0f7", BLUE, "#0d3c78"])
-    fig, ax = plt.subplots(figsize=(8.2, 6.6))
+    fig, ax = plt.subplots(figsize=(9.4, 7.0))
     ax.imshow(share, cmap=ramp, vmin=0, vmax=100)
     for i in range(len(classes)):
         for j in range(len(classes)):
-            if cm[i, j] > 0:
-                v = share[i, j]
-                ax.text(j, i, f"{v:.0f}" if v >= 1 else "<1", ha="center", va="center",
-                        fontsize=8, color="white" if v > 55 else TEXT)
+            ax.text(j, i, f"{int(cm[i, j]):,}", ha="center", va="center",
+                    fontsize=6.5, color="white" if share[i, j] > 55 else TEXT)
     ax.set_xticks(range(len(classes)))
     ax.set_xticklabels(names, rotation=60, ha="right", fontsize=8)
     ax.set_yticks(range(len(classes)))
@@ -202,6 +209,7 @@ def fig6() -> None:
             axes, ("original__random_forest_balanced", "host__random_forest_balanced"),
             ("Original features", "Host features"), (BLUE, ORANGE)):
         rows = top[key]["permutation_top"][:6][::-1]
+        PLOTTED.setdefault("fig6", {})[key] = {r["feature"]: r["macro_f1_drop"] for r in rows}
         ax.barh(range(len(rows)), [r["macro_f1_drop"] for r in rows], color=color, height=0.6)
         ax.set_yticks(range(len(rows)))
         ax.set_yticklabels([r["feature"] for r in rows], fontsize=9)
@@ -223,6 +231,7 @@ def main() -> None:
     for f in (fig1, fig2, fig3, fig4, fig5, fig6):
         f()
         print(f"{f.__name__} done", flush=True)
+    (OUT / "plotted_values.json").write_text(json.dumps(PLOTTED, indent=1))
 
 
 if __name__ == "__main__":

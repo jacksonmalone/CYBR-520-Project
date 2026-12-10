@@ -1,0 +1,435 @@
+{
+ "fig1": {
+  "Web Attack": {
+   "0.001": {
+    "original_alone": 10.16949152542373,
+    "host_alone": 0.0,
+    "combined": 10.16949152542373
+   },
+   "0.01": {
+    "original_alone": 95.76271186440678,
+    "host_alone": 97.45762711864407,
+    "combined": 95.76271186440678
+   }
+  },
+  "SSH-BruteForce": {
+   "0.001": {
+    "original_alone": 1.0577726041956625,
+    "host_alone": 99.72543462307361,
+    "combined": 99.65204848546195
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "Infiltration - NMAP Portscan": {
+   "0.001": {
+    "original_alone": 6.802889986841125,
+    "host_alone": 0.08441542319437892,
+    "combined": 6.802889986841125
+   },
+   "0.01": {
+    "original_alone": 16.624872756163565,
+    "host_alone": 73.81880477691983,
+    "combined": 33.527819847555676
+   }
+  },
+  "Infiltration - Dropbox Download": {
+   "0.001": {
+    "original_alone": 4.411764705882353,
+    "host_alone": 0.0,
+    "combined": 4.411764705882353
+   },
+   "0.01": {
+    "original_alone": 7.352941176470589,
+    "host_alone": 22.058823529411764,
+    "combined": 17.647058823529413
+   }
+  },
+  "Infiltration - Communication Victim Attacker": {
+   "0.001": {
+    "original_alone": 4.0,
+    "host_alone": 0.0,
+    "combined": 2.857142857142857
+   },
+   "0.01": {
+    "original_alone": 83.42857142857143,
+    "host_alone": 86.85714285714286,
+    "combined": 36.57142857142857
+   }
+  },
+  "DoS Slowloris": {
+   "0.001": {
+    "original_alone": 100.0,
+    "host_alone": 61.02972550135116,
+    "combined": 100.0
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "DoS Hulk": {
+   "0.001": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "DoS GoldenEye": {
+   "0.001": {
+    "original_alone": 100.0,
+    "host_alone": 99.99448671297829,
+    "combined": 100.0
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "DDoS-LOIC-UDP": {
+   "0.001": {
+    "original_alone": 100.0,
+    "host_alone": 15.729783037475345,
+    "combined": 100.0
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "DDoS-LOIC-HTTP": {
+   "0.001": {
+    "original_alone": 0.821781562752533,
+    "host_alone": 0.0,
+    "combined": 0.821781562752533
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "DDoS-HOIC": {
+   "0.001": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  },
+  "Botnet Ares": {
+   "0.001": {
+    "original_alone": 99.21556583021358,
+    "host_alone": 47.374013231619756,
+    "combined": 99.21639591928214
+   },
+   "0.01": {
+    "original_alone": 100.0,
+    "host_alone": 100.0,
+    "combined": 100.0
+   }
+  }
+ },
+ "fig2": {
+  "results/primary/logistic_regression": {
+   "0.001": 89.7860031453606,
+   "0.01": 99.90367333183553
+  },
+  "results/primary/random_forest_unweighted": {
+   "0.001": 99.99971916423276,
+   "0.01": 99.99971916423276
+  },
+  "results/host_primary/random_forest_unweighted": {
+   "0.001": 99.99915749269826,
+   "0.01": 99.99971916423276
+  }
+ },
+ "fig3": {
+  "combined RF unw": {
+   "val": 0.08968199688918542,
+   "test": 0.17345622208185463
+  },
+  "combined RF bal": {
+   "val": 0.09615724038879411,
+   "test": 0.14530195152448247
+  },
+  "host RF unw": {
+   "val": 0.04111764984160629,
+   "test": 0.09255303128879759
+  },
+  "host RF bal": {
+   "val": 0.07737895704360566,
+   "test": 0.03171399804240705
+  },
+  "host LR": {
+   "val": 0.0997187054524464,
+   "test": 0.19222580034682435
+  },
+  "original RF unw": {
+   "val": 0.07673162442333227,
+   "test": 0.2388259982614232
+  },
+  "original RF bal": {
+   "val": 0.09907118994785918,
+   "test": 0.20322837020589893
+  },
+  "original LR": {
+   "val": 0.09971872232701284,
+   "test": 0.18575371079969696
+  }
+ },
+ "fig4": {
+  "Dst Port only": 0.28010948711791295,
+  "Protocol + Dst Port": 0.35615275241263517,
+  "Init window sizes only": 0.47124399966006475,
+  "Dst Port + init window sizes": 0.683255509456952,
+  "All 83 features": 0.9765788366335487
+ },
+ "fig5": {
+  "classes": [
+   "BENIGN",
+   "Botnet Ares",
+   "DDoS-HOIC",
+   "DDoS-LOIC-HTTP",
+   "DDoS-LOIC-UDP",
+   "DoS GoldenEye",
+   "DoS Hulk",
+   "DoS Slowloris",
+   "Infiltration - Communication Victim Attacker",
+   "Infiltration - Dropbox Download",
+   "Infiltration - NMAP Portscan",
+   "SSH-BruteForce",
+   "Web Attack"
+  ],
+  "counts": [
+   [
+    309012,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    20319,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    277,
+    0,
+    147162,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    38801,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    14,
+    0,
+    0,
+    0,
+    313,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1549,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    132475,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    335,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    732,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2300,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13097,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32
+   ]
+  ]
+ },
+ "fig6": {
+  "original__random_forest_balanced": {
+   "Active Min": 0.0299424632635074,
+   "Total TCP Flow Time": 0.04577166117005053,
+   "Down/Up Ratio": 0.05130986992418004,
+   "Fwd Seg Size Min": 0.058074918686031166,
+   "FWD Init Win Bytes": 0.06587445044352154,
+   "Dst Port": 0.09292010000671057
+  },
+  "host__random_forest_balanced": {
+   "PSH Flag Count": 0.01922814946868375,
+   "Fwd PSH Flags": 0.0192383950495576,
+   "dst_unique_src_60s": 0.0207295963586475,
+   "FWD Init Win Bytes": 0.035259238004108795,
+   "Dst Port": 0.07042894849286929,
+   "src_unique_dst_port_60s": 0.07170712876210757
+  }
+ }
+}

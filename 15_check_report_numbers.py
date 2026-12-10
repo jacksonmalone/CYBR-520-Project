@@ -11,7 +11,9 @@ formats it the way the document writes it, and looks for that text:
     * statements: a fact the documents state in words (a bound, "every", "at most"),
       checked directly.
 A claim fails when the recomputed text is not found there or the statement is false. Every claim is printed
-with OK or MISMATCH, and the script exits 1 if any fails. Opens no data split;
+with OK or MISMATCH, and the script exits 1 if any fails. Also checks the six figures: the values 14_figures.py drew against a fresh
+recomputation from results/, and that every picture in the report and deck (--slide-assets) is the
+current file in results/figures/. Opens no data split;
 reads only results/, data/prepared/dedup_report.csv and the raw row count.
 """
 import argparse
@@ -325,6 +327,22 @@ def claims(R):
     rep.append(("At argmax, test macro-F1 was", f"(F1 1.000 vs {min(pso):.3f}–{max(pso):.3f})"))
     sl += [("confusion", pct(slow[3], 0) + " missed"), ("confusion", f"{T['rows_by_class']['Infiltration - Dropbox Download']} test flows"),
            ("confusion", f"by {100 / T['rows_by_class']['Infiltration - Dropbox Download']:.0f} points")]
+    # Figure 5: the host-feature unweighted forest's confusion counts
+    cm = tm("host", unw)["argmax"]["confusion_counts"]
+    n_cls = len(cm)
+    errors = sum(cm[i][j] for i in range(n_cls) for j in range(n_cls) if i != j)
+    slow_n, slow_rows = cm[si][0], T["rows_by_class"]["DoS Slowloris"]
+    facts += [("Figure 5 counts cover every test row", sum(map(sum, cm)) == T["rows"], f"{sum(map(sum, cm)):,} of {T['rows']:,}"),
+              ("Figure 5: every row total equals its class size",
+               all(sum(cm[i]) == T["rows_by_class"][c] for i, c in enumerate(T["classes"])), ""),
+              ("Figure 5: every error is an attack labelled benign (no false alarms, no attack-to-attack confusion)",
+               all(cm[i][j] == 0 for i in range(n_cls) for j in range(n_cls) if i != j and j != 0) and not any(cm[0][1:]),
+               f"{errors} errors"),
+              ("Figure 5: errors equal the missed attack rows", errors == tm("host", unw)["argmax"]["binary"]["missed_attack_rows"], "")]
+    rep.append(("At argmax, test macro-F1 was",
+                f"every error is an attack flow labelled benign ({errors:,} in total, {slow_n:,} of them Slowloris)"))
+    sl += [("confusion", f"{T['rows']:,} in all"), ("confusion", f"All {errors} errors"),
+           ("confusion", f"{slow_n:,} of its {slow_rows:,} test flows ({pct(slow_n / slow_rows, 0)})")]
     rows4 = [("c", bal, "0.001"), ("c", unw, "0.001"), ("original", unw, "0.001"), ("original", lr, "0.001"),
              ("host", bal, "0.01"), ("host", unw, "0.01"), ("original", lr, "0.01")]
     for r, (fs, m, t) in enumerate(rows4):
@@ -359,14 +377,111 @@ def claims(R):
     return rep, sl, tab, facts
 
 
+def figure_facts(R):
+    """Recompute what each figure should draw from the result files and compare it with the
+    values 14_figures.py recorded as it drew them (results/figures/plotted_values.json)."""
+    P, H, T, CK, CD = R["P"], R["H"], R["T"], R["CK"], R["CD"]
+    path = Path("results/figures/plotted_values.json")
+    if not path.exists():
+        return [("figure values recorded (run 14_figures.py first)", False, str(path))]
+    D = json.loads(path.read_text())
+    near = lambda a, b, tol=1e-9: abs(a - b) <= tol
+    unw, bal, lr = "random_forest_unweighted", "random_forest_balanced", "logistic_regression"
+    facts = []
+
+    # fig1 (report Figure 3): leave-one-attack-out recall, unweighted forest
+    bad = [(c, t, f) for c in CD for t in ("0.001", "0.01") for f in ("original_alone", "host_alone", "combined")
+           if not near(D["fig1"][c][t][f], 100 * CD[c]["forests"][unw][t][f])]
+    facts.append((f"fig1 plots the leave-one-attack-out recall of all {len(CD)} classes x 2 FPRs x 3 detectors",
+                  not bad and len(D["fig1"]) == len(CD), f"{len(CD) * 6} bars" if not bad else str(bad[:3])))
+
+    # fig2 (report Figure 1): recall at the 0.1% and 1% points of each validation curve
+    series = {"results/primary/logistic_regression": P[lr], "results/primary/random_forest_unweighted": P[unw],
+              "results/host_primary/random_forest_unweighted": H[unw]}
+    for prefix, m in series.items():
+        for e in m["recall_at_fixed_fpr"]:
+            t = f"{e['target_fpr_weighted']:g}"
+            got = D["fig2"][prefix][t] / 100
+            # the curve takes the best recall within the FPR budget, so it can only match or exceed
+            # the frozen-threshold recall, and by a hair
+            facts.append((f"fig2 curve {prefix.split('/')[-2]}/{prefix.split('/')[-1]} at {t}: recall {100 * e['recall']:.2f}%",
+                          e["recall"] - 1e-9 <= got <= e["recall"] + 2e-3, f"curve {100 * got:.2f}%"))
+
+    # fig3 (report Figure 4): benign FPR at the frozen 0.1% thresholds, validation vs test
+    short = {lr: "LR", bal: "RF bal", unw: "RF unw"}
+    for label, vals in D["fig3"].items():
+        fs, m = label.split(" ", 1)
+        model = next(k for k, v in short.items() if v == m)
+        if fs == "combined":
+            e = T["combined"][model]["0.001"]
+            val, test = e["val_benign_fpr"], e["benign_fpr"]
+        else:
+            val = CK["thresholds"][f"{fs}__{model}"]["frozen 0.001"]["val"]["fpr"]
+            test = T["models"][f"{fs}__{model}"]["at_frozen_threshold"]["0.001"]["benign_fpr"]
+        facts.append((f"fig3 {label}: validation {100 * val:.3f}%, test {100 * test:.3f}%",
+                      near(vals["val"], 100 * val) and near(vals["test"], 100 * test), ""))
+    n_det = len(T["models"]) + len(T["combined"])
+    facts.append((f"fig3 plots all {n_det} detectors (6 single models + combined forests)", len(D["fig3"]) == n_det,
+                  f"{len(D['fig3'])} rows"))
+
+    # fig4 (report Figure 2): macro-F1 of suspect-column-only forests
+    exp = {n: s_["macro_f1"] for n, s_ in CK["suspect"]["subsets"].items()}
+    exp["All 83 features"] = P[bal]["macro_f1"]
+    facts.append((f"fig4 plots macro-F1 for {len(exp)} column sets ({', '.join(f'{v:.2f}' for v in exp.values())})",
+                  D["fig4"].keys() == exp.keys() and all(near(D["fig4"][k], v) for k, v in exp.items()), ""))
+
+    # fig5 (report Figure 5): the confusion counts
+    cm = T["models"]["host__random_forest_unweighted"]["argmax"]["confusion_counts"]
+    facts.append(("fig5 plots the saved confusion counts of the host-feature unweighted forest, every cell",
+                  D["fig5"]["counts"] == cm and D["fig5"]["classes"] == T["classes"] and sum(map(sum, D["fig5"]["counts"])) == T["rows"], ""))
+
+    # fig6 (slides): top-6 permutation importance, balanced forests
+    for key in ("original__random_forest_balanced", "host__random_forest_balanced"):
+        top = {r["feature"]: r["macro_f1_drop"] for r in CK["top"][key]["permutation_top"][:6]}
+        facts.append((f"fig6 {key.split('__')[0]} features: top feature {max(top, key=top.get)} ({max(top.values()):.3f}), 6 bars",
+                      D["fig6"][key].keys() == top.keys() and all(near(D["fig6"][key][k], v) for k, v in top.items()), ""))
+    return facts
+
+
+def image_facts(report, slides_dir, assets_file):
+    """Every picture in the report and deck must be byte-identical to a current file in
+    results/figures/, so a regenerated figure that was not re-inserted shows up as stale."""
+    import hashlib
+    current = {hashlib.sha256(f.read_bytes()).hexdigest(): f.name for f in sorted(Path("results/figures").glob("fig*.png"))}
+    facts, seen = [], set()
+    with zipfile.ZipFile(report) as z:
+        for name in sorted(n for n in z.namelist() if n.startswith("word/media/")):
+            h = hashlib.sha256(z.read(name)).hexdigest()
+            seen.add(current.get(h))
+            facts.append((f"report picture {Path(name).name} is the current {current.get(h, '(no current figure matches: stale)')}",
+                          h in current, ""))
+    if assets_file is None:
+        facts.append(("deck pictures checked (give --slide-assets to compare them)", False, "skipped"))
+    else:
+        assets = {a["opaque_id"]: a["sha256"] for a in json.loads(Path(assets_file).read_text())["assets"]}
+        for f in sorted(Path(slides_dir).glob("*.html")):
+            for blob in re.findall(r"/_blob/([0-9a-f]+)", f.read_text()):
+                h = assets.get(blob)
+                seen.add(current.get(h))
+                facts.append((f"slide {f.stem} picture is the current {current.get(h, '(no current figure matches: stale)')}",
+                              h in current, ""))
+    unused = sorted(n for n in current.values() if n not in seen)
+    print(f"note: figures not used in the report or deck: {', '.join(unused) or 'none'}")
+    return facts
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--report", type=Path, default=Path("Final Report.docx"))
     ap.add_argument("--slides", type=Path, required=True)
+    ap.add_argument("--slide-assets", type=Path,
+                    help="JSON from the deck's asset list (opaque_id, sha256 per picture), to compare deck pictures with results/figures")
     args = ap.parse_args()
     paragraphs, tables = read_docx(args.report)
     slides = read_slides(args.slides)
-    rep, sl, tab, facts = claims(load())
+    R = load()
+    rep, sl, tab, facts = claims(R)
+    facts += figure_facts(R) + image_facts(args.report, args.slides, args.slide_assets)
     bad = 0
 
     def report(ok, where, text):
