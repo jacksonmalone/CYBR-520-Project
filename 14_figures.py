@@ -9,7 +9,7 @@ fig2_detection_curve.png    recall against benign FPR on validation (log scale),
                             the 0.1% and 1% targets
 fig3_fpr_val_vs_test.png    benign FPR at the frozen 0.1% thresholds, validation vs test
 fig4_suspect_columns.png    validation macro-F1 of forests trained on suspect columns only
-fig5_confusion_test.png     test-set confusion matrix (row %) of the host-feature unweighted
+fig5_confusion_test.png     test-set confusion matrix (raw row counts; shading = row %) of the host-feature unweighted
                             forest, from the single test evaluation
 fig6_feature_importance.png top 6 features by permutation importance, balanced forests,
                             original vs host features
@@ -174,14 +174,12 @@ def fig5() -> None:
                   ["confusion_counts"], float)
     share = cm / cm.sum(axis=1, keepdims=True) * 100
     ramp = LinearSegmentedColormap.from_list("blue", ["#ffffff", "#cfe0f7", BLUE, "#0d3c78"])
-    fig, ax = plt.subplots(figsize=(8.2, 6.6))
+    fig, ax = plt.subplots(figsize=(9.4, 7.0))
     ax.imshow(share, cmap=ramp, vmin=0, vmax=100)
     for i in range(len(classes)):
         for j in range(len(classes)):
-            if cm[i, j] > 0:
-                v = share[i, j]
-                ax.text(j, i, f"{v:.0f}" if v >= 1 else "<1", ha="center", va="center",
-                        fontsize=8, color="white" if v > 55 else TEXT)
+            ax.text(j, i, f"{int(cm[i, j]):,}", ha="center", va="center",
+                    fontsize=6.5, color="white" if share[i, j] > 55 else TEXT)
     ax.set_xticks(range(len(classes)))
     ax.set_xticklabels(names, rotation=60, ha="right", fontsize=8)
     ax.set_yticks(range(len(classes)))
